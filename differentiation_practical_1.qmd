@@ -1,6 +1,6 @@
 ---
 params:
-  show_answers: true
+  show_answers: false
 ---
 
 # Gene regulation in time 
@@ -448,6 +448,7 @@ def TimecourseSimulation(network="synchronous",initial_condition=None):
 :::{.content-visible when-meta="params.show_answers"}
 
   > ![Timecourse simulations](images/0-timecourse.png){#vegmini1}
+  >
   > The output might be different every time you run the model. That is because this
   > network has 6 different attractors and each time one is solved at random
    

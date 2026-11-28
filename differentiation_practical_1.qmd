@@ -484,9 +484,8 @@ updating does.
 :::{#exr-non}
 
 ## Algorithmic thinking
-From here onwards use the "asynchronous" option in the `TimecourseSimulation` function.
-Instead of solving one initial condition at a time, now we wish to solve a number of 
-random initial conditions. 
+From here onwards use the "asynchronous" network. Instead of solving one initial 
+condition at a time, now we wish to solve a number of random initial conditions. 
 
 Make your own function `InitialConditions()` to solve 100 random initial conditions, 
 and then save the final activity configurations (attractors) in an `attractors matrix`. 
@@ -711,8 +710,8 @@ How many unique attractors did you find? Compare them with the ones reported in 
 :::{.content-visible when-meta="params.show_answers"}
 
   > **Answer** 
-  > See `WC07_Gene_regulatory_networks_I-Question3-9_answers` for the code with the 
-  answers for Question 3-9.
+  > See `WC07_Gene_regulatory_networks_I-Question5-10_answers` for the code with the 
+  answers for question 5 to 10.
 
 :::
 

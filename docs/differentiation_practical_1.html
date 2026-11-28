@@ -929,7 +929,7 @@ enough for this network to reach an attractor.</p>
 <p>And solve using “synchronous” and then “asynchronous” option. Compare the output in each case. What happens and why? Look at what the code in the function <code>rootNetworkAsynchronous</code> to understand what the asynchronous updating does.</p>
 </div>
 <div id="exr-non" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7.6 (Algorithmic thinking)</strong></span> From here onwards use the “asynchronous” option in the <code>TimecourseSimulation</code> function. Instead of solving one initial condition at a time, now we wish to solve a number of random initial conditions.</p>
+<p><span class="theorem-title"><strong>Exercise 7.6 (Algorithmic thinking)</strong></span> From here onwards use the “asynchronous” network. Instead of solving one initial condition at a time, now we wish to solve a number of random initial conditions.</p>
 <p>Make your own function <code>InitialConditions()</code> to solve 100 random initial conditions, and then save the final activity configurations (attractors) in an <code>attractors matrix</code>.</p>
 <p>The <code>attractors matrix</code> should have the dimensions <code>(initial_conditions, variables)</code> so use the <code>plotBooleanAttractors()</code> function below ↓.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> InitialConditions(network<span class="op">=</span><span class="st">"synchronous"</span>, timesteps<span class="op">=</span><span class="dv">100</span>, ICs<span class="op">=</span><span class="dv">100</span>):</span>

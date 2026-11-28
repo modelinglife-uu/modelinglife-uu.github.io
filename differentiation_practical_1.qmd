@@ -730,7 +730,7 @@ logical function of each node:
 
 <center>$\frac{dX_i}{dt}=\frac{-e^{0.5h}+e^{-hw_i}}{(1-e^{0.5h)(1+e^{-h(w_i-0.5)}})}-dX_i$</center>
 
-To translate the logical functions we replace an $AND$ operator with a $min$, and $OR$ operator with a $max$, and a $NOT$ operator with a $1-regulator$. See the code below implementing the ODE version of the root network we studied before. For most nodes the logical rule has been translated in $w_node$. Translate yourself the remaining nodes. Compare the code of the functions `rootNetwork()` and `rootNetworkODE()`. 
+To translate the logical functions we replace an $AND$ operator with a $min$, and $OR$ operator with a $max$, and a $NOT$ operator with a $1-regulator$. See the code below implementing the ODE version of the root network we studied before. For most nodes the logical rule has been translated in $w_{node}$. Translate yourself the remaining nodes. Compare the code of the functions `rootNetwork()` and `rootNetworkODE()`. 
 :::
 
 ::: {.callout-note collapse="true"}

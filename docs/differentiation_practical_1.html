@@ -1054,7 +1054,7 @@ enough for this network to reach an attractor.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>attractors_sorted <span class="op">=</span> np.array(<span class="bu">sorted</span>(attractors.tolist()))</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>plotBooleanAttractors(attractors_sorted) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="exr-non" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7.8 (Biology / Conceptual thinking)</strong></span> Do some attractors occur more frequently than others. Why is this?</p>
+<p><span class="theorem-title"><strong>Exercise 7.8 (Biology / Conceptual thinking)</strong></span> Some attractors occur more frequently than others. Why is this?</p>
 </div>
 <div id="exr-non" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7.9 (Biology)</strong></span> Some variables are active (1) in the majority of the attractors, others in half, and others in very few. In how many attractors is the variable SHR active? What does this suggest about its regulation?</p>
@@ -1077,7 +1077,7 @@ enough for this network to reach an attractor.</p>
 <center>
 <span class="math inline">\(\frac{dX_i}{dt}=\frac{-e^{0.5h}+e^{-hw_i}}{(1-e^{0.5h)(1+e^{-h(w_i-0.5)}})}-dX_i\)</span>
 </center>
-<p>To translate the logical functions we replace an <span class="math inline">\(AND\)</span> operator with a <span class="math inline">\(min\)</span>, and <span class="math inline">\(OR\)</span> operator with a <span class="math inline">\(max\)</span>, and a <span class="math inline">\(NOT\)</span> operator with a <span class="math inline">\(1-regulator\)</span>. See the code below implementing the ODE version of the root network we studied before. For most nodes the logical rule has been translated in <span class="math inline">\(w_node\)</span>. Translate yourself the remaining nodes. Compare the code of the functions <code>rootNetwork()</code> and <code>rootNetworkODE()</code>.</p>
+<p>To translate the logical functions we replace an <span class="math inline">\(AND\)</span> operator with a <span class="math inline">\(min\)</span>, and <span class="math inline">\(OR\)</span> operator with a <span class="math inline">\(max\)</span>, and a <span class="math inline">\(NOT\)</span> operator with a <span class="math inline">\(1-regulator\)</span>. See the code below implementing the ODE version of the root network we studied before. For most nodes the logical rule has been translated in <span class="math inline">\(w_{node}\)</span>. Translate yourself the remaining nodes. Compare the code of the functions <code>rootNetwork()</code> and <code>rootNetworkODE()</code>.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">

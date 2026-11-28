@@ -825,12 +825,12 @@ def rootNetworkODE(a, t, parameters):
 
 :::{.content-visible when-meta="params.show_answers"}
 
-  > **Answer** 
-  > w_PHB = min(max(min(1-ARR1,PLT),PHB),1-MIR165)
-  > w_JKD = min(1-PHB,SCR,SHR)
-  > w_MGP = min(1-ARF5,SCR,SHR)
-  > w_WOX5 = min(1-ARF10,ARF5,1-CLE40)
-  > w_CLE40 = 1-SHR
+  > **Answer** <br>
+  > w_PHB = min(max(min(1-ARR1,PLT),PHB),1-MIR165)<br>
+  > w_JKD = min(1-PHB,SCR,SHR)<br>
+  > w_MGP = min(1-ARF5,SCR,SHR)<br>
+  > w_WOX5 = min(1-ARF10,ARF5,1-CLE40)<br>
+  > w_CLE40 = 1-SHR<br>
 	      
 :::
 

@@ -17,11 +17,12 @@ specificity can be explained by the underlying regulatory networks.
 
 The auxin signalling pathway activates transcription factors, the auxin response 
 factors (ARFs), which regulate gene expression in response to auxin. Arabidopsis 
-has 23 genes coding for ARFs, some regulate gene expression positively and others 
-negatively, they can also form protein complexes with other transcription factors, 
-and important for this practical: they **are expressed in different tissues**. It 
-is this diversity in transcription factors activity and expression, which in part 
-explains how auxin regulates so many different aspects of plants
+is a popular species in the lab, and it has 23 genes coding for ARFs, some regulate 
+gene expression positively and others negatively, they can also form protein 
+complexes with other transcription factor, and important for this practical: 
+they **are expressed in different tissues**. It is this diversity in transcription 
+factors activity and expression, which in part explains how auxin regulates so 
+many different aspects of plants
 
 ## Auxin activates and represses the expression of WOX5 in the root {.unnumbered}
 
@@ -37,8 +38,8 @@ while others found it is repressed (Figure 1).
 
 In the previous practical we studied a Boolean network model of the root, in which
 Auxin does this opposite regulation through different ARFs (Figure 2). Here we are
-going to use this model in an *in silico* root model to explain the strange experimental
-results in Figure 1.
+run this model in an *in silico* root to try to explain this strange experimental
+results.
 
 ## The network model {.unnumbered}
 
@@ -68,14 +69,14 @@ attractor
 
 Today you will use a multicellular model that simulates the cells of a root tip 
 (Figure 3, right). To build this model we use classes. We create a class `Cell`, 
-and a class `Tissue` that is made up of `Cells`. The `Cells` are arranged in 
+and a class `Tissue` that is made up of `Cells`. In the `Tissue` the `Cells` are arranged in 
 layers to model the 8 tissue layers of the root, and initialized in the attractor 
 corresponding to their position.The model simulates the transport of auxin from 
 cell to cell, where their cell type defines the direction of polar auxin transport
-(you learned about the PINs and the auxin reverse fountain on the Pattern formation I lecture). 
+(you learned about the PINs and the auxin reverse fountain in the Pattern formation I lecture). 
 
 In figure 3 (right) you can see the output of the model showing the distribution
-of auxin in the middle cell layer, and different properties of `Cells``: auxin 
+of auxin in the middle cell layer, and different properties of `Cells`: auxin 
 levels (log), the cell types (attractor initialized), and gene expression 
 (in the figure we see only ARF10, ARF5, MGP and WOX5). 
 
@@ -139,17 +140,19 @@ cell type that determines the direction of the transport; This is a very large f
 because it checks the cell type of each cell in a cell layer. 
 
 `Auxin_Source_Decay` auxin enters the root from the upper central cell, and decays 
-in all cells. `visualize` creates 
-the plot of the tissue. 
+in all cells. 
+
+`visualize` creates the plot of the tissue. 
 
 #### WC08_Root-tissue-model.py {.unnumbered}
 The main file of the model. It defines the parameters, and the `simulate_development` 
-function that uses the methods from the `Tissue` and `Cell` classes to 1) update the 
-cell networks using `tissue.update_networks`, 2) simulate active auxin transport using 
-`Auxin_Active_transport`, 3) simulate passive auxin transport using `Auxin_Passive_Transport`, 
-4) update auxin input and decay with `tissue.Auxin_Source_Decay`, 5) and uses
-`tissue.visualize` for the output plot of the model. Run this file, and if the 
-plotting updates too slow increase the value in `plt.pause(1)`. 
+function that uses the methods from the `Tissue` and `Cell` classes to 0) start the simulation 
+from `initial_tissue_state.json`, 1) update the cell networks using `tissue.update_networks`, 
+2) simulate active auxin transport using `Auxin_Active_transport`, 3) simulate passive auxin 
+transport using `Auxin_Passive_Transport`, 4) update auxin input and decay with
+`tissue.Auxin_Source_Decay`, 5) and uses `tissue.visualize` for the output plot 
+of the model. Call this file to run a simulation; if the plotting freezes,
+increase the value in `plt.pause(1)`. 
 
 #### initial_tissue_state.json {.unnumbered}
 This is the initial condition of the model defining how cells are organized in a tissue, 
@@ -171,55 +174,48 @@ Study how the model uses the different functions to simulate gene regulation and
 auxin transport in the root. 
 
 Make a plain-language description, pseudocode, or flowchart using pen and paper 
-of how the model works. What are the algorithmic steps you would take if you want 
-to simulate the treatment of roots with auxin? 
+of how the model works. 
+
+What are the algorithmic steps you would take if you want to simulate the treatment 
+of roots with auxin? 
 
 :::
 
 :::{.content-visible when-meta="params.show_answers"}
 
   > **Answer** To simulate the auxin transport first we need to find the neighbors 
-  > of a given cell (function `findNeighbors`), and then calculate how much auxin should they 
-  > exchange based on how much auxin they have (matrix `auxinGrid`) and what are their cell 
-  > types (matrix `cellGrid`). The function `auxinTransport` does this; this function is called 
+  > of a given cell (function `getcell`), and then calculate how much auxin should they 
+  > exchange based on how much auxin they have (`cell.auxin`) and what are their cell 
+  > types (matrix `cell.type`). The method `Auxin_Active_Transport` does this; this function is called 
   > every timestep. 
   >
   > Next, to update the gene regulatory network we iterate over each cell of the simulation 
-  > (for $x$, for $y$, as these are the dimensions of the grid) and store the value each element 
-  > of the network (e.g. matrixes `WOX5grid`, `CKgrid`, etc.) into a `cellState` vector. `cellState` is 
-  > used to solve the network (`rootNetwork`), whose output needs to be filled in again in 
-  > the grids. We need to perform this every 10 timesteps, so we should make this inside a 
-  > conditional statement (`if`). 
+  > use the `cellState` vector to store the state of each regulator of the network. This is
+  > used to solve the network (`update_network_state`), whose output needs to be filled in again in 
+  > the cell gebe attributes (`update_cell_state`). 
   > 
   > The above steps should be inside a for loop to iterate for as many timesteps as we want to simulate.
   
   > pseudocode: 
   > 
-  >     Initialize auxinGrid
-  > 
-  >     Initialize cellGrid
-  > 
-  >     Initialize WOX5grid, CKgrid, ...   # all GRN variable grids
+  >     Initialize Tissue, Cells
   > 
   >     For t in Timesteps:
   > 
-  >        For each cell (i, j) in the grid:
+  >        For each cell in tissue:
   > 
   >         neighbors = findNeighbors(i, j)
   > 
   >         auxinGrid = auxinTransport(auxinGrid, cellGrid, i, j, neighbors)
   > 
-  >         If (t % 10 == 0):    # update every 10 timesteps
+  >         For each cell (i, j) in the grid:
   > 
-  >             For each cell (i, j) in the grid:
-  > 
-  >                 cellState = [WOX5grid[i][j],CKgrid[i][j],...   # add other network components]
-  > 
+  >                 cellState= cell.WOX5, cell.CLE40, etc...
   >                 updatedState = rootNetwork(cellState)
   > 
-  >                 WOX5grid[i][j] = updatedState.WOX5     # Write updated values back into the grids
+  >                 cell.WOX5 = updatedState.WOX5     # Write updated values in cell's attributes
   > 
-  >                 CKgrid[i][j]   = updatedState.CK
+  >                 cell.CLE40   = updatedState.CLE40
   > 
   >                    ...            # repeat for others
   > 

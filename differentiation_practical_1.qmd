@@ -643,7 +643,7 @@ plotBooleanAttractors(attractors_sorted)
 :::{#exr-non}
 
 ## Biology / Conceptual thinking
-Do some attractors occur more frequently than others. Why is this? 
+Some attractors occur more frequently than others. Why is this? 
 :::
 
 :::{.content-visible when-meta="params.show_answers"}
@@ -833,12 +833,12 @@ def rootNetworkODE(a, t, parameters):
 	      
 :::
 
-Use the code below to run a random initial condition for the 18 variables (IC) and see how the system behaves.
+Use the function below in the main loop to solve a random initial condition for the 18 variables (IC) and see how the system behaves.
 
 ::: {.callout-note collapse="true"}
 ## Function: Solve ODE version of root model
 ```python
-def runODEroot(timeSimulation, timestep, decayrate=1, h=50, initial_condition=None):
+def runODEroot(timeSimulation=10, timestep=0.1, decayrate=1, h=50, initial_condition=None):
     """Simulate and plot the root-network ODE from a random or supplied initial state.
 
     Inputs: simulation duration and timestep, decay rate, sigmoid steepness, and

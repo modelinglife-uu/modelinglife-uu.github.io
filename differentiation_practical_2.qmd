@@ -1,6 +1,6 @@
 ---
 params:
-  show_answers: false
+  show_answers: true
 ---
 
 # Gene regulation in space
@@ -229,7 +229,7 @@ of roots with auxin?
 
 Now let's use the model to simulate the auxin treatments from the experiments in Figure 1. 
 To simulate an auxin treatment change the value of $auxininput$ in `Root-model-Auxin.py`. 
-Try values of 10, and 100 and 1000 (nM). This increases auxin levels in all cells by the 
+Try values of 10, and 400 and 2000 (nM). This increases auxin levels in all cells by the 
 same amount. You can run one treatment at a time, or make a for loop and run the three 
 in one go. 
 
@@ -265,20 +265,19 @@ visualize different genes by changing the genes in `tissue.visualize`.
 The model does not yet reproduce the experiments. Yet, we can use this model to test 
 hypotheses and aim to recover such behaviours (Figure 1). Let's implement the following two hypotheses:
 
-![Testing two hypothesis: <span style="color: magenta;">Auxin represses MGP expression.</span> <span style="color: #32CD32;">Extremely high auxin levels (easy to apply experimentally, but unrealistic *in vivo*) repress WOX5 expression.</span>](images/0-auxin-hypothesis.png){#vegmini1 width=60%}
+![Testing two hypothesis: <span style="color: magenta;">Auxin represses MGP expression.</span> <span style="color: #32CD32;">Extremely high auxin levels (easy to apply experimentally, but unrealistic physiologically) repress WOX5 expression.</span>](images/0-auxin-hypothesis.png){#vegmini1 width=60%}
 
 Modify the equations for MGP and WOX5 in the `root_ode` method of the `Cell` class. 
 
 - For MGP, multiply its production term, that implements its logical rule, by an inverse 
-sigmoid of auxin ($Km = 45$): <span style="color: magenta;"> $\frac{45}{45+auxininput}$ </span>
+sigmoid of auxin ($Km = 200$): <span style="color: magenta;"> $\frac{200}{200+auxininput}$ </span>
 
 - Similarly, add a negative regulation by auxin to the WOX5 equation
-($Km = 1000$).
+($Km = 700$).
 
 Run control and auxin treatments with (i) updated MGP, (ii) updated
-WOX5, and (iii) both updates. Use the plotting functions to plot the final timepoint. 
-
-It is also interesting to run the timecourse, by plotting every 10 steps.
+WOX5, and (iii) both updates. Use the plotting functions to plot the final timepoint, 
+or a timecourse. 
 
 Do you now see the differences reported by experimentalists?
 
@@ -303,10 +302,10 @@ Do you now see the differences reported by experimentalists?
   > rest of the cells.
   > The model suggests that the effects of auxin on WOX5 expression might 
   > depend on the **cell type** and on the **dosage** of the treatment. 
-  > Auxin treatment = 100 induces WOX5 expression in the endodermis.
-  > Then, for auxin treatment = 1000 this incremeber still takes place, albeit  
-  > reduced. If we focus on the QC we can see that the expression of WOX5 is gradually 
-  > reduced.
+  > Auxin treatment = 400 induces WOX5 expression in the endodermis. If we focus 
+  > on the QC we can see that the expression of WOX5 is gradually 
+  > reduced. Then, for auxin treatment = 2000 the expression of WOX5 is repressed
+  > in all cells.
   >
   
   
@@ -350,15 +349,15 @@ Regarding the auxin treatment = 400:
 
 ## Algorithmic thinking
 
-Experimentally scientist perform RT-PCR experiments of the whole root and check gene 
+Plant scientist performed RT-PCR experiments of the whole root and check gene 
 expression changes. Here, we are going to compare how our interpretation of auxin
-changes if we check gene expression in wht whole root and in specific tissues. 
+changes if we check gene expression in the whole root and in specific tissues. 
 
 Let's use the model to do an in RT-PCR *in silico* analysis. Run the auxin treatments
 0, 400 and 2000, and in each case calculate 1) the average WOX5 expression for all the
 cells in root, for only the cells in the QC position, and only the endodermis cells. 
 
-Tip: types are a `Cell` attribute.
+Tip: type is a `Cell` attribute.
 
 - Which case represents better how WOX5 is regulated in the root tip? Why?
 
@@ -397,7 +396,7 @@ plotted values?
 ## Biology & algorithmic thinking
 
 Changes in WOX5 expression depend on tissue context and auxin dosage.
-Simulate a range of auxin treatments from 0 to 750, and save only an image
+Simulate a range of auxin treatments from 0 to 2000, and save only an image
 for the final timestep (this will make the simulation faster, and you don't
 need to see every timestep).
 

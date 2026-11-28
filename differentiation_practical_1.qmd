@@ -168,12 +168,13 @@ functions encoding the same network.
 :::{#exr-non}
 ## Comparing ODEs and Boolean
 
- Why is the activity of $C$ higher in the ODE output than the Boolean one? 
+Look at the functions below, compare them and identify their differences. 
 
 ::: {.callout-note collapse="true"}
 ## Function: Boolean network - Root
 
 ``` python
+# Root function 1
 def rootNetwork(parameters): 
     """Evaluate one synchronous update of the root gene-regulatory network.
 
@@ -223,7 +224,7 @@ def rootNetwork(parameters):
     w_CLE40 = 1-SHR
     return(w_CK,w_ARR1,w_SHY2,w_AUXIAAR,w_ARFR,w_ARF10,w_ARF5,w_XAL1,w_PLT,w_AUX,w_SCR,w_SHR,w_MIR165,w_PHB,w_JKD,w_MGP,w_WOX5,w_CLE40)
 
-
+# Root function 1
 def rootNetworkAsynchronous(parameters):
     """Perform one probabilistic asynchronous update of the root gene network.
 
@@ -368,7 +369,7 @@ def rootNetworkAsynchronous(parameters):
 
 
 ### Time course simulation
-To solve this Boolean network we have to first define an initial condition for each of these 18 variables, and then update their state using the logical functions stored in `rootNetwork`. We will repeat this updating for a given number of (`timesteps`). This network has a total of 2^18 initial conditions, we are going to explore one of them at random by initializing the state of the variables with 0 or 1. 
+To solve this Boolean network we have to first define an initial condition for each of these 18 variables, and then update their state using the logical functions stored in `rootNetwork` or `rootNetworkAsynchronous`. We will repeat this updating for a given number of (`timesteps`). This network has a total of 2^18 initial conditions, we are going to explore one of them at random by initializing the state of the variables with 0 or 1. 
 
 First, we need to input the initial condition of the variables to `rootNetwork()` 
 using `parameters`. Next, we save the output of this function as the new current 

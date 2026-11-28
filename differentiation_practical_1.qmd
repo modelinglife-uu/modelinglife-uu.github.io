@@ -464,25 +464,20 @@ Give `TimecourseSimulation` the following as initial condition:
 [0,1,1,0,1,1,0,0,1,0,1,1,1,1,1,0,1,0]
 ```
 
-And solve using "synchronous" and then "asynchronous" option. Compare the output in each case. What happens and why? Look at what 
-the code in the function `rootNetworkAsynchronous` to understand what the asynchronous 
+And solve using "synchronous" and then "asynchronous" option. Compare the output 
+in each case. What happens and why? Look at what the code in the function 
+`rootNetworkAsynchronous` to understand what the asynchronous 
 updating does. 
 :::
 
-::: {.callout-note collapse="true"}
-## Root network asynchronous updating
-```python
-
-```
-:::
 
 :::{.content-visible when-meta="params.show_answers"}
 
   > **Answer** The initial condition 
   > converges to a cyclic attractor in the synchronous updating scheme, and to a fixed
   > point attractor in the asynchronous scheme. This means the cyclic 
-  > behaviour recovered with the synchronous updating scheme was an artifact of updating all the variable at 
-  > the same time. 
+  > behaviour recovered with the synchronous updating scheme was an artifact of updating 
+  > all the variable at the same time. 
 
 :::
 
@@ -496,8 +491,8 @@ random initial conditions.
 Make your own function `InitialConditions()` to solve 100 random initial conditions, 
 and then save the final activity configurations (attractors) in an `attractors matrix`. 
 
-The `attractors matrix` should have the dimensions `(initial_conditions, variables)` so that you can plot 
-the results using the `plotBooleanAttractors()` function that you can find below ↓. 
+The `attractors matrix` should have the dimensions `(initial_conditions, variables)` so use 
+the `plotBooleanAttractors()` function below ↓. 
 
 ```python
 def InitialConditions(network="synchronous", timesteps=100, ICs=100):
@@ -546,7 +541,7 @@ def plotBooleanAttractors(attractors):
 
 :::{.content-visible when-meta="params.show_answers"}
 
-  > **Answer** See `WC07_Question5.py` to see an implementation of this for loop.
+  > **Answer** See `WC07_Gene_regulatory_networks_I-Question3-9_answers.py` to see an implementation of this for loop.
   > 
   > ![Attractors reached by 100 random initial conditions](images/0-100ic.png){#vegmini1}
 
@@ -623,7 +618,7 @@ UMAPBoolean(attractors)
 :::{#exr-non}
 
 ## Biology / Conceptual thinking
-Why do you see clearly defined groups and not a continuous distribution of the attractors? 
+Why do you see clearly defined groups and not a continuous distribution of the points? 
 :::
 
 :::{.content-visible when-meta="params.show_answers"}

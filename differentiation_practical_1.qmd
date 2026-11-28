@@ -168,7 +168,7 @@ functions encoding the same network.
 :::{#exr-non}
 ## Comparing ODEs and Boolean
 
-Look at the functions below, compare them and identify their differences. 
+The functions below model the same gene regulatory network. Compare them and identify their differences. 
 
 ::: {.callout-note collapse="true"}
 ## Function: Boolean network - Root

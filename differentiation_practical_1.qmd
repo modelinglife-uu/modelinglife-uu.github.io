@@ -1,6 +1,6 @@
 ---
 params:
-  show_answers: false
+  show_answers: true
 ---
 
 # Gene regulation in time 
@@ -791,11 +791,11 @@ def rootNetworkODE(a, t, parameters):
     w_SCR = min(SHR,SCR,JKD)
     w_SHR = SHR
     w_MIR165 = max(1-PHB,min(SCR,SHR,1-ARR1))
-    w_PHB = #Question10
-    w_JKD = #Question10
-    w_MGP = #Question10
-    w_WOX5 = #Question10
-    w_CLE40 = #Question10
+    w_PHB = #Question11
+    w_JKD = #Question11
+    w_MGP = #Question11
+    w_WOX5 = #Question11
+    w_CLE40 = #Question11
     def sigmoid(w_variable,h):
         a=((-np.exp(0.5*h)+np.exp(-h*(w_variable)))/((1-np.exp(0.5*h))*(1+np.exp(-h*(w_variable-0.5)))))
         return(a)
@@ -1041,7 +1041,7 @@ things you could try:
 
 - Play with the duration of the perturbations.
 
-- If this doesn't work, what would you include in the model to improve its predictive power?
+- If this doesn't work, what would you include in the model to describe the cell fate transitions observed experimentally?
 
 ![Cells that had a vascular cell fate before the cut, gradually become all the other root cell types during regeneration of the root tip. From @efroni2016root.](images/efroni.png){#vegmini1 fig-align="center" width=70%}
 :::

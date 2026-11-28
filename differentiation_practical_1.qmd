@@ -540,15 +540,13 @@ def plotBooleanAttractors(attractors):
 
 :::{.content-visible when-meta="params.show_answers"}
 
-  > **Answer** See `WC07_Gene_regulatory_networks_I-Question3-9_answers.py` to see an implementation of this for loop.
+  > **Answer** See `WC07_Gene_regulatory_networks_I-Question5-10_answers.py` to see an implementation of this for loop.
   > 
   > ![Attractors reached by 100 random initial conditions](images/0-100ic.png){#vegmini1}
 
 :::
 
-You should have found many different attractors. On Monday we learned of the use of multidimensional reduction techniques to study the gene expression patterns of single cell transcriptomics. Let's use that tecnhique to 
-see how the attractors we recovered relate to each other. For this you need to install the `umap-learn` package 
-using this line:
+You should have found many different attractors. On Monday we learned of the use of multidimensional reduction techniques to study the gene expression patterns of single cell transcriptomics. Let's use that tecnhique to see how the attractors we recovered relate to each other. For this you need to install the `umap-learn` package using this line:
 
 ```python
 pip install umap-learn
@@ -730,7 +728,7 @@ One approach to keep the parameters in control is to use a "fuzzy logic" approac
 We need to define a sigmoidal function, with a $w_i$ term that represents the 
 logical function of each node:
 
-$\frac{dX_i}{dt}=\frac{-e^{0.5h}+e^{-hw_i}}{(1-e^{0.5h)(1+e^{-h(w_i-0.5)}})}-dX_i$
+<center>$\frac{dX_i}{dt}=\frac{-e^{0.5h}+e^{-hw_i}}{(1-e^{0.5h)(1+e^{-h(w_i-0.5)}})}-dX_i$</center>
 
 To translate the logical functions we replace an $AND$ operator with a $min$, and $OR$ operator with a $max$, and a $NOT$ operator with a $1-regulator$. See the code below implementing the ODE version of the root network we studied before. For most nodes the logical rule has been translated in $w_node$. Translate yourself the remaining nodes. Compare the code of the functions `rootNetwork()` and `rootNetworkODE()`. 
 :::
@@ -857,23 +855,7 @@ def runODEroot(timeSimulation, timestep, decayrate=1, h=50, initial_condition=No
     parameters = {'decayrate': decayrate, 'h': h} 
     cells = odeint(rootNetworkODE, IC, times, args=(parameters,)) 
 
-    plotODEroot(cells,times)
-```
-:::
-
-::: {.callout-note collapse="true"}
-## Function: Plotting output of Root model ODE version
-```python
-def plotODEroot(cells,times):
-    """Plot root-network ODE trajectories and final state.
-
-    Input:
-        cells (ndarray): time series of gene activities, shape (n_timepoints, n_variables).
-        times (array-like): simulation time points matching rows in cells.
-
-    Output:
-        None. Shows the trajectory plot and a heatmap of the final state, and saves the result to disk.
-    """
+    ########### Plotting 
     attractorode = cells[-1, :]  # last value of the ODE simulation
 
     variablesNames=['CK','ARR1','SHY2','AUXIAAR','ARFR','ARF10','ARF5','XAL1','PLT','AUX','SCR','SHR','MIR165','PHB','JKD','MGP','WOX5','CLE40']

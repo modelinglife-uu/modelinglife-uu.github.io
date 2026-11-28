@@ -1074,7 +1074,9 @@ enough for this network to reach an attractor.</p>
 <p>Here you will learn how to convert a Boolean model into a continuous one and use it to predict which regulators are able of causing a change in the state of the system (changes in cell fate!)</p>
 <div id="exr-non" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7.11 (Coding)</strong></span> One approach to keep the parameters in control is to use a “fuzzy logic” approach. We need to define a sigmoidal function, with a <span class="math inline">\(w_i\)</span> term that represents the logical function of each node:</p>
-<p><span class="math inline">\(\frac{dX_i}{dt}=\frac{-e^{0.5h}+e^{-hw_i}}{(1-e^{0.5h)(1+e^{-h(w_i-0.5)}})}-dX_i\)</span></p>
+<center>
+<span class="math inline">\(\frac{dX_i}{dt}=\frac{-e^{0.5h}+e^{-hw_i}}{(1-e^{0.5h)(1+e^{-h(w_i-0.5)}})}-dX_i\)</span>
+</center>
 <p>To translate the logical functions we replace an <span class="math inline">\(AND\)</span> operator with a <span class="math inline">\(min\)</span>, and <span class="math inline">\(OR\)</span> operator with a <span class="math inline">\(max\)</span>, and a <span class="math inline">\(NOT\)</span> operator with a <span class="math inline">\(1-regulator\)</span>. See the code below implementing the ODE version of the root network we studied before. For most nodes the logical rule has been translated in <span class="math inline">\(w_node\)</span>. Translate yourself the remaining nodes. Compare the code of the functions <code>rootNetwork()</code> and <code>rootNetworkODE()</code>.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1204,57 +1206,32 @@ enough for this network to reach an attractor.</p>
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    parameters <span class="op">=</span> {<span class="st">'decayrate'</span>: decayrate, <span class="st">'h'</span>: h} </span>
 <span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    cells <span class="op">=</span> odeint(rootNetworkODE, IC, times, args<span class="op">=</span>(parameters,)) </span>
 <span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    plotODEroot(cells,times)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Function: Plotting output of Root model ODE version
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plotODEroot(cells,times):</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Plot root-network ODE trajectories and final state.</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Input:</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">        cells (ndarray): time series of gene activities, shape (n_timepoints, n_variables).</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">        times (array-like): simulation time points matching rows in cells.</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Output:</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">        None. Shows the trajectory plot and a heatmap of the final state, and saves the result to disk.</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    attractorode <span class="op">=</span> cells[<span class="op">-</span><span class="dv">1</span>, :]  <span class="co"># last value of the ODE simulation</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    variablesNames<span class="op">=</span>[<span class="st">'CK'</span>,<span class="st">'ARR1'</span>,<span class="st">'SHY2'</span>,<span class="st">'AUXIAAR'</span>,<span class="st">'ARFR'</span>,<span class="st">'ARF10'</span>,<span class="st">'ARF5'</span>,<span class="st">'XAL1'</span>,<span class="st">'PLT'</span>,<span class="st">'AUX'</span>,<span class="st">'SCR'</span>,<span class="st">'SHR'</span>,<span class="st">'MIR165'</span>,<span class="st">'PHB'</span>,<span class="st">'JKD'</span>,<span class="st">'MGP'</span>,<span class="st">'WOX5'</span>,<span class="st">'CLE40'</span>]</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>), gridspec_kw<span class="op">=</span>{<span class="st">'width_ratios'</span>: [<span class="dv">3</span>, <span class="dv">1</span>]})</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Time series plot</span></span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(variablesNames):</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>        ax1.plot(times, cells[:, i], label<span class="op">=</span>name, linewidth<span class="op">=</span><span class="dv">3</span>, color<span class="op">=</span>sns.color_palette(<span class="st">"tab20"</span>, <span class="bu">len</span>(variablesNames))[i])</span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    ax1.set_xlabel(<span class="st">'Time'</span>)</span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    ax1.set_ylabel(<span class="st">'Gene activity'</span>)</span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    ax1.set_title(<span class="st">'Root model (ODE version)'</span>)</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    ax1.legend(loc<span class="op">=</span><span class="st">'upper right'</span>, bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="fl">0.9</span>))</span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    ax1.grid(<span class="va">True</span>)</span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Heatmap of final state</span></span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    sns.heatmap(attractorode.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), yticklabels<span class="op">=</span>variablesNames, cmap<span class="op">=</span><span class="st">"viridis"</span>, ax<span class="op">=</span>ax2, cbar<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">#sns.heatmap(attractorode.reshape(-1, 1), yticklabels=variablesNames, cmap=sns.color_palette(["red", "green"], as_cmap=True), ax=ax2, cbar=False)</span></span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    ax2.set_xticks([])</span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    ax2.set_ylabel(<span class="st">'variables'</span>)</span>
-<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    ax2.set_title(<span class="st">'Final state'</span>)</span>
-<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>    ax2.set_aspect(<span class="fl">0.7</span>)  <span class="co"># Make the heatmap narrower</span></span>
-<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>    plt.savefig(<span class="st">"output/2-boolean-to-ode-dynamics.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
-<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">########### Plotting </span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    attractorode <span class="op">=</span> cells[<span class="op">-</span><span class="dv">1</span>, :]  <span class="co"># last value of the ODE simulation</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    variablesNames<span class="op">=</span>[<span class="st">'CK'</span>,<span class="st">'ARR1'</span>,<span class="st">'SHY2'</span>,<span class="st">'AUXIAAR'</span>,<span class="st">'ARFR'</span>,<span class="st">'ARF10'</span>,<span class="st">'ARF5'</span>,<span class="st">'XAL1'</span>,<span class="st">'PLT'</span>,<span class="st">'AUX'</span>,<span class="st">'SCR'</span>,<span class="st">'SHR'</span>,<span class="st">'MIR165'</span>,<span class="st">'PHB'</span>,<span class="st">'JKD'</span>,<span class="st">'MGP'</span>,<span class="st">'WOX5'</span>,<span class="st">'CLE40'</span>]</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>), gridspec_kw<span class="op">=</span>{<span class="st">'width_ratios'</span>: [<span class="dv">3</span>, <span class="dv">1</span>]})</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Time series plot</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(variablesNames):</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>        ax1.plot(times, cells[:, i], label<span class="op">=</span>name, linewidth<span class="op">=</span><span class="dv">3</span>, color<span class="op">=</span>sns.color_palette(<span class="st">"tab20"</span>, <span class="bu">len</span>(variablesNames))[i])</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    ax1.set_xlabel(<span class="st">'Time'</span>)</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    ax1.set_ylabel(<span class="st">'Gene activity'</span>)</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    ax1.set_title(<span class="st">'Root model (ODE version)'</span>)</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    ax1.legend(loc<span class="op">=</span><span class="st">'upper right'</span>, bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="fl">0.9</span>))</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    ax1.grid(<span class="va">True</span>)</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Heatmap of final state</span></span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    sns.heatmap(attractorode.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), yticklabels<span class="op">=</span>variablesNames, cmap<span class="op">=</span><span class="st">"viridis"</span>, ax<span class="op">=</span>ax2, cbar<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>    <span class="co">#sns.heatmap(attractorode.reshape(-1, 1), yticklabels=variablesNames, cmap=sns.color_palette(["red", "green"], as_cmap=True), ax=ax2, cbar=False)</span></span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>    ax2.set_xticks([])</span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>    ax2.set_ylabel(<span class="st">'variables'</span>)</span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>    ax2.set_title(<span class="st">'Final state'</span>)</span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>    ax2.set_aspect(<span class="fl">0.7</span>)  <span class="co"># Make the heatmap narrower</span></span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>    plt.savefig(<span class="st">"output/2-boolean-to-ode-dynamics.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1264,7 +1241,7 @@ enough for this network to reach an attractor.</p>
 <p>Now let’s use the model to study cell differentiation routes of root cells. Let’s start in the following initial condition (<code>initial_condition</code>), and find a change in a variable that produce a jump to another attractor (<code>end_condition</code>). For this you can simply flip the activity of a gene in the initial condition (from <span class="math inline">\(0→1\)</span> or <span class="math inline">\(1→0\)</span>) and see the final attractor matches the desired end state. This simulated change mimics how an environmental signal may impinge in the regulatory network.</p>
 <p>Use the function below that already has a nice plotting to monitor if the initial and end attractors match:</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1273,56 +1250,56 @@ enough for this network to reach an attractor.</p>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ODErootTransition(timeSimulation, timestep, initial_condition, end_condition, decayrate<span class="op">=</span><span class="dv">1</span>, h<span class="op">=</span><span class="dv">50</span>):</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Simulate the root-network ODE and compare its final state with a target.</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Inputs: duration, timestep, 18-value initial and target states, decay rate,</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">    and sigmoid steepness. Output: displays and saves plots; returns None.</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    times <span class="op">=</span> np.arange(<span class="dv">0</span>, timeSimulation, timestep)</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Pass an 18-value initial_condition to choose it manually, or None for a random one.</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(initial_condition) <span class="op">!=</span> <span class="dv">18</span>:</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"initial_condition must contain exactly 18 values"</span>)</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(end_condition) <span class="op">!=</span> <span class="dv">18</span>:</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"end_condition must contain exactly 18 values"</span>)</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    parameters <span class="op">=</span> {<span class="st">'decayrate'</span>: decayrate, <span class="st">'h'</span>: h} </span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    cells <span class="op">=</span> odeint(rootNetworkODE, initial_condition, times, args<span class="op">=</span>(parameters,)) </span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    attractorode <span class="op">=</span> cells[<span class="op">-</span><span class="dv">1</span>, :]  <span class="co"># last value of the ODE simulation</span></span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    variablesNames<span class="op">=</span>[<span class="st">'CK'</span>,<span class="st">'ARR1'</span>,<span class="st">'SHY2'</span>,<span class="st">'AUXIAAR'</span>,<span class="st">'ARFR'</span>,<span class="st">'ARF10'</span>,<span class="st">'ARF5'</span>,<span class="st">'XAL1'</span>,<span class="st">'PLT'</span>,<span class="st">'AUX'</span>,<span class="st">'SCR'</span>,<span class="st">'SHR'</span>,<span class="st">'MIR165'</span>,<span class="st">'PHB'</span>,<span class="st">'JKD'</span>,<span class="st">'MGP'</span>,<span class="st">'WOX5'</span>,<span class="st">'CLE40'</span>]</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    fig, (ax1, ax2, ax3) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>), gridspec_kw<span class="op">=</span>{<span class="st">'width_ratios'</span>: [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>]})</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Time series plot</span></span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(variablesNames):</span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>        ax1.plot(times, cells[:, i], label<span class="op">=</span>name, linewidth<span class="op">=</span><span class="dv">3</span>, color<span class="op">=</span>sns.color_palette(<span class="st">"tab20"</span>, <span class="bu">len</span>(variablesNames))[i])</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    ax1.set_xlabel(<span class="st">'Time'</span>)</span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    ax1.set_ylabel(<span class="st">'Gene activity'</span>)</span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    ax1.set_title(<span class="st">'Root model (ODE version)'</span>)</span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>    ax1.legend(loc<span class="op">=</span><span class="st">'upper right'</span>, bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="fl">0.9</span>))</span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    ax1.grid(<span class="va">True</span>)</span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Heatmap of final state</span></span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>    sns.heatmap(attractorode.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), yticklabels<span class="op">=</span>variablesNames, cmap<span class="op">=</span><span class="st">"viridis"</span>, ax<span class="op">=</span>ax2, cbar<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    <span class="co">#sns.heatmap(attractorode.reshape(-1, 1), yticklabels=variablesNames, cmap=sns.color_palette(["red", "green"], as_cmap=True), ax=ax2, cbar=False)</span></span>
-<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    ax2.set_xticks([])</span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>    ax2.set_ylabel(<span class="st">'variables'</span>)</span>
-<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>    ax2.set_title(<span class="st">'Final state'</span>)</span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>    ax2.set_aspect(<span class="fl">0.7</span>)  <span class="co"># Make the heatmap narrower</span></span>
-<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Heatmap of desired end state</span></span>
-<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>    sns.heatmap(np.array(end_condition).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), yticklabels<span class="op">=</span>variablesNames, cmap<span class="op">=</span><span class="st">"viridis"</span>, ax<span class="op">=</span>ax3, cbar<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>    <span class="co">#sns.heatmap(np.array(end).reshape(-1, 1), yticklabels=variablesNames, cmap=sns.color_palette(["red", "green"], as_cmap=True), ax=ax3, cbar=False)</span></span>
-<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>    ax3.set_xticks([])</span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>    ax3.set_ylabel(<span class="st">'variables'</span>)</span>
-<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>    ax3.set_title(<span class="st">'Desired end state'</span>)</span>
-<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>    ax3.set_aspect(<span class="fl">0.7</span>)</span>
-<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>    plt.savefig(<span class="st">"output/2-boolean-to-ode-cell-fate-changes.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
-<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ODErootTransition(timeSimulation, timestep, initial_condition, end_condition, decayrate<span class="op">=</span><span class="dv">1</span>, h<span class="op">=</span><span class="dv">50</span>):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Simulate the root-network ODE and compare its final state with a target.</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Inputs: duration, timestep, 18-value initial and target states, decay rate,</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">    and sigmoid steepness. Output: displays and saves plots; returns None.</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    times <span class="op">=</span> np.arange(<span class="dv">0</span>, timeSimulation, timestep)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Pass an 18-value initial_condition to choose it manually, or None for a random one.</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(initial_condition) <span class="op">!=</span> <span class="dv">18</span>:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"initial_condition must contain exactly 18 values"</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(end_condition) <span class="op">!=</span> <span class="dv">18</span>:</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"end_condition must contain exactly 18 values"</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    parameters <span class="op">=</span> {<span class="st">'decayrate'</span>: decayrate, <span class="st">'h'</span>: h} </span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    cells <span class="op">=</span> odeint(rootNetworkODE, initial_condition, times, args<span class="op">=</span>(parameters,)) </span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    attractorode <span class="op">=</span> cells[<span class="op">-</span><span class="dv">1</span>, :]  <span class="co"># last value of the ODE simulation</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    variablesNames<span class="op">=</span>[<span class="st">'CK'</span>,<span class="st">'ARR1'</span>,<span class="st">'SHY2'</span>,<span class="st">'AUXIAAR'</span>,<span class="st">'ARFR'</span>,<span class="st">'ARF10'</span>,<span class="st">'ARF5'</span>,<span class="st">'XAL1'</span>,<span class="st">'PLT'</span>,<span class="st">'AUX'</span>,<span class="st">'SCR'</span>,<span class="st">'SHR'</span>,<span class="st">'MIR165'</span>,<span class="st">'PHB'</span>,<span class="st">'JKD'</span>,<span class="st">'MGP'</span>,<span class="st">'WOX5'</span>,<span class="st">'CLE40'</span>]</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    fig, (ax1, ax2, ax3) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>), gridspec_kw<span class="op">=</span>{<span class="st">'width_ratios'</span>: [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>]})</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Time series plot</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, name <span class="kw">in</span> <span class="bu">enumerate</span>(variablesNames):</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>        ax1.plot(times, cells[:, i], label<span class="op">=</span>name, linewidth<span class="op">=</span><span class="dv">3</span>, color<span class="op">=</span>sns.color_palette(<span class="st">"tab20"</span>, <span class="bu">len</span>(variablesNames))[i])</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    ax1.set_xlabel(<span class="st">'Time'</span>)</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    ax1.set_ylabel(<span class="st">'Gene activity'</span>)</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    ax1.set_title(<span class="st">'Root model (ODE version)'</span>)</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    ax1.legend(loc<span class="op">=</span><span class="st">'upper right'</span>, bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="fl">0.9</span>))</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    ax1.grid(<span class="va">True</span>)</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Heatmap of final state</span></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>    sns.heatmap(attractorode.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), yticklabels<span class="op">=</span>variablesNames, cmap<span class="op">=</span><span class="st">"viridis"</span>, ax<span class="op">=</span>ax2, cbar<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>    <span class="co">#sns.heatmap(attractorode.reshape(-1, 1), yticklabels=variablesNames, cmap=sns.color_palette(["red", "green"], as_cmap=True), ax=ax2, cbar=False)</span></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    ax2.set_xticks([])</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>    ax2.set_ylabel(<span class="st">'variables'</span>)</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>    ax2.set_title(<span class="st">'Final state'</span>)</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>    ax2.set_aspect(<span class="fl">0.7</span>)  <span class="co"># Make the heatmap narrower</span></span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Heatmap of desired end state</span></span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>    sns.heatmap(np.array(end_condition).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), yticklabels<span class="op">=</span>variablesNames, cmap<span class="op">=</span><span class="st">"viridis"</span>, ax<span class="op">=</span>ax3, cbar<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>    <span class="co">#sns.heatmap(np.array(end).reshape(-1, 1), yticklabels=variablesNames, cmap=sns.color_palette(["red", "green"], as_cmap=True), ax=ax3, cbar=False)</span></span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>    ax3.set_xticks([])</span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>    ax3.set_ylabel(<span class="st">'variables'</span>)</span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>    ax3.set_title(<span class="st">'Desired end state'</span>)</span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>    ax3.set_aspect(<span class="fl">0.7</span>)</span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>    plt.savefig(<span class="st">"output/2-boolean-to-ode-cell-fate-changes.png"</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">'tight'</span>)</span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a>    plt.tight_layout()</span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>

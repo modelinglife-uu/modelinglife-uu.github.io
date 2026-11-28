@@ -27,22 +27,21 @@ in the #Execution part.
 
 In the `main` function you have code that simulates, with a Boolean and an ODE model, an $AND$ gate where the variable $A$ and variable $B$ are both needed to positively regulate $C$. This could represent that $A$ and $B$ are transcription factors that form a protein complex, and that it is via this complex that they can bind the promoter of $C$ to promote its expression. Either on its own cannot do this.
 
-While `ODEgeneRegulation()` encodes this regulation with an ordinary differential equation that 
-requires several parameters, `logicalRule()` only needs the logical operator relating the input genes. 
+The `ODEgeneRegulation()` function encodes this regulation with an ordinary differential equation that requires several parameters. On the other hand, `logicalRule()` only needs the logical operator relating the input genes. 
 
 **ODE implementation**
 
 $\frac{dC}{dt}=p\frac{A^n}{K^n+A^n}.\frac{B^n}{K^n+B^n}-dC$
 
-Where $p$ is the production rate, $K$ is the half saturation constant (represents the affinity of a TF 
-to the promoter), $n$ is the cooperativity of transcription factor binding, and is the same for $A$ and 
-$B$, $d$ is the decay rate. 
+Where $p$ is the production rate, $K$ is the half saturation constant (represents the affinity of a TF to the promoter), $n$ is the cooperativity of transcription factor binding, we assumed is the same for $A$ and $B$, $d$ is the decay rate. 
 
 **Logical rule implementation**
 
 $C_{t+1}=A_t$ & $B_t$
 
 Running the code will produce a plot showing the value of $C$ for different combination of values of $A$ and $B$. Both implementations of this regulatory interaction produce qualitatively the same effect, i.e. $C$ is active when both $A$ and $B$ are active. Yet, the ODE version recovers quantitative differences in $C$ activity with values higher than 1. Notice that the exploration values for the ODE model is 11 values [0-10], while for a Boolean model is 2 (0 or 1). 
+
+![ODE and Boolean output for the logical gate A AND B, for C regulation.](images/odetegenboolean.png){#vegmini1}
 
 :::{#exr-non}
 ## Comparing ODEs and Boolean
@@ -58,7 +57,7 @@ Running the code will produce a plot showing the value of $C$ for different comb
   > to 5 in the ODE output. According to the parameters we picked $p/d = 10$. $C$ reaches this 
   > level if you run the simulation for longer and reduce $K$.
   > 
-  > ![ODE and Boolean output for the logical gate A AND B, for C regulation.](images/odetegenboolean.png){#vegmini1}
+  > 
 :::
 
 :::{#exr-non}

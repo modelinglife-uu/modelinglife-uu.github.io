@@ -616,13 +616,19 @@ window.Quarto = {
 <section id="regulatory-interactions" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="regulatory-interactions"><span class="header-section-number">7.1</span> Regulatory interactions</h2>
 <p>In the <code>main</code> function you have code that simulates, with a Boolean and an ODE model, an <span class="math inline">\(AND\)</span> gate where the variable <span class="math inline">\(A\)</span> and variable <span class="math inline">\(B\)</span> are both needed to positively regulate <span class="math inline">\(C\)</span>. This could represent that <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are transcription factors that form a protein complex, and that it is via this complex that they can bind the promoter of <span class="math inline">\(C\)</span> to promote its expression. Either on its own cannot do this.</p>
-<p>While <code>ODEgeneRegulation()</code> encodes this regulation with an ordinary differential equation that requires several parameters, <code>logicalRule()</code> only needs the logical operator relating the input genes.</p>
+<p>The <code>ODEgeneRegulation()</code> function encodes this regulation with an ordinary differential equation that requires several parameters. On the other hand, <code>logicalRule()</code> only needs the logical operator relating the input genes.</p>
 <p><strong>ODE implementation</strong></p>
 <p><span class="math inline">\(\frac{dC}{dt}=p\frac{A^n}{K^n+A^n}.\frac{B^n}{K^n+B^n}-dC\)</span></p>
-<p>Where <span class="math inline">\(p\)</span> is the production rate, <span class="math inline">\(K\)</span> is the half saturation constant (represents the affinity of a TF to the promoter), <span class="math inline">\(n\)</span> is the cooperativity of transcription factor binding, and is the same for <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, <span class="math inline">\(d\)</span> is the decay rate.</p>
+<p>Where <span class="math inline">\(p\)</span> is the production rate, <span class="math inline">\(K\)</span> is the half saturation constant (represents the affinity of a TF to the promoter), <span class="math inline">\(n\)</span> is the cooperativity of transcription factor binding, we assumed is the same for <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, <span class="math inline">\(d\)</span> is the decay rate.</p>
 <p><strong>Logical rule implementation</strong></p>
 <p><span class="math inline">\(C_{t+1}=A_t\)</span> &amp; <span class="math inline">\(B_t\)</span></p>
 <p>Running the code will produce a plot showing the value of <span class="math inline">\(C\)</span> for different combination of values of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. Both implementations of this regulatory interaction produce qualitatively the same effect, i.e.&nbsp;<span class="math inline">\(C\)</span> is active when both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are active. Yet, the ODE version recovers quantitative differences in <span class="math inline">\(C\)</span> activity with values higher than 1. Notice that the exploration values for the ODE model is 11 values [0-10], while for a Boolean model is 2 (0 or 1).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/odetegenboolean.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="ODE and Boolean output for the logical gate A AND B, for C regulation."><img src="images/odetegenboolean.png" class="img-fluid figure-img" alt="ODE and Boolean output for the logical gate A AND B, for C regulation."></a></p>
+<figcaption>ODE and Boolean output for the logical gate A AND B, for C regulation.</figcaption>
+</figure>
+</div>
 <div id="exr-non" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7.1 (Comparing ODEs and Boolean)</strong></span> Why is the activity of <span class="math inline">\(C\)</span> higher in the ODE output than the Boolean one?</p>
 </div>
@@ -1373,7 +1379,7 @@ examples of biological regulatory interactions that can be described with each l
 <figure class="figure">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/efroni.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Cells that had a vascular cell fate before the cut, gradually become all the other root cell types during regeneration of the root tip. From @efroni2016root."><img src="images/efroni.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Cells that had a vascular cell fate before the cut, gradually become all the other root cell types during regeneration of the root tip. From Efroni et al. (2016)."></a></p>
+<p><a href="images/efroni.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Cells that had a vascular cell fate before the cut, gradually become all the other root cell types during regeneration of the root tip. From @efroni2016root."><img src="images/efroni.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Cells that had a vascular cell fate before the cut, gradually become all the other root cell types during regeneration of the root tip. From Efroni et al. (2016)."></a></p>
 </figure>
 </div>
 <figcaption>Cells that had a vascular cell fate before the cut, gradually become all the other root cell types during regeneration of the root tip. From <span class="citation" data-cites="efroni2016root">Efroni et al. (<a href="#ref-efroni2016root" role="doc-biblioref">2016</a>)</span>.</figcaption>

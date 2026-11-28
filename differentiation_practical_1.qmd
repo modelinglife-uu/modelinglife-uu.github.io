@@ -369,7 +369,7 @@ def rootNetworkAsynchronous(parameters):
 
 
 ### Time course simulation
-To solve this Boolean network we have to first define an initial condition for each of these 18 variables, and then update their state using the logical functions stored in `rootNetwork` or `rootNetworkAsynchronous`. We will repeat this updating for a given number of (`timesteps`). This network has a total of 2^18 initial conditions, we are going to explore one of them at random by initializing the state of the variables with 0 or 1. 
+To solve this Boolean network we have to first define an initial condition for each of these 18 variables, and then update their state using the logical functions stored in `rootNetwork` or `rootNetworkAsynchronous`. We will repeat this updating for a given number of `timesteps`. This network has a total of 2^18 initial conditions, we are going to explore one of them at random by initializing the state of the variables with 0 or 1. 
 
 For this we use the `TimecourseSimulation` function below. This function receives as input
 whether you want to use the synchronous or asynchronous model, and an initial condition. 
@@ -377,7 +377,12 @@ If you leave `initial_condition` empty, then a random one is solved. In `Timecou
 there is a for loop that gives as input the initial condition of the variables to `rootNetwork()` 
 using `parameters`. Next, its saves the output of this function as the new current 
 state. It repeats this procedure iteratively for as many time steps as we defined, 
-saving in a matrix the time course of the simulation. This is then visualized as a plot.
+saving in a matrix the time course of the simulation. This is then visualized as heatmap 
+of how each variable in the network is updated in the simulated timesteps. 30 timesteps is  
+enough for this network to reach an attractor.
+
+Run the program several times. Does the attractor recovered is always the same? 
+How many different attractors does the model recover?
 
 ::: {.callout-note collapse="true"}
 ## Function: timecourse simulation (**call it in the Execution part of the code**)
@@ -420,30 +425,6 @@ def TimecourseSimulation(network="synchronous",initial_condition=None):
         parameters= {'CK': matrix[i,0], 'ARR1': matrix[i,1], 'SHY2': matrix[i,2], 'AUXIAAR': matrix[i,3], 'ARFR': matrix[i,4], 'ARF10': matrix[i,5], 'ARF5': matrix[i,6], 'XAL1': matrix[i,7], 'PLT': matrix[i,8], 'AUX': matrix[i,9], 'SCR': matrix[i,10], 'SHR': matrix[i,11], 'MIR165': matrix[i,12], 'PHB': matrix[i,13], 'JKD': matrix[i,14], 'MGP': matrix[i,15], 'WOX5': matrix[i,16], 'CLE40': matrix[i,17]}
         # Save the updated Boolean state for the next time step in the matrix.
         matrix[i+1, :] = update_network(parameters) # Save the output in i+1
-    plotBooleanTimecourse(matrix,timesteps)
-
-```
-:::
-
-We use the function `plotBooleanTimecourse()` to make a heatmap plot of how each variable in 
-the network is updated in the simulated timesteps. 30 timesteps is probably enough for this 
-network to reach an attractor. 
-
-::: {.callout-note collapse="true"}
-## Function: plotting the timecourse simulation
-```python
-def plotBooleanTimecourse(matrix,timesteps):
-    """Plot the boolean network timecourse.
-
-    Input:
-        matrix: 2D array with rows representing time steps and columns representing
-            variables (CK, ARR1, SHY2, ... CLE40); expected values are 0/1.
-        timesteps: number of time steps to plot.
-
-    Output:
-        Saves a heatmap to 'output/1-boolean-IC-timecourse.png' and displays it.
-        Returns nothing.
-    """
     plt.figure(figsize=(16, 8))
     variable_names = ['CK', 'ARR1', 'SHY2', 'AUXIAAR', 'ARFR', 'ARF10', 'ARF5', 'XAL1', 
                   'PLT', 'AUX', 'SCR', 'SHR', 'MIR165', 'PHB', 'JKD', 'MGP', 'WOX5', 'CLE40']
@@ -457,12 +438,9 @@ def plotBooleanTimecourse(matrix,timesteps):
     plt.title("Boolean Network Timecourse")
     plt.savefig("output/1-boolean-IC-timecourse.png", dpi=300, bbox_inches='tight')
     plt.show()
-
 ```
-Run the program several times. Does the attractor recovered is always the same? 
-How many different attractors does the model recover?
-
 :::
+
 
 
 :::{.content-visible when-meta="params.show_answers"}

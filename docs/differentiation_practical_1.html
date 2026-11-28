@@ -618,10 +618,14 @@ window.Quarto = {
 <p>In the <code>main</code> function you have code that simulates, with a Boolean and an ODE model, an <span class="math inline">\(AND\)</span> gate where the variable <span class="math inline">\(A\)</span> and variable <span class="math inline">\(B\)</span> are both needed to positively regulate <span class="math inline">\(C\)</span>. This could represent that <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are transcription factors that form a protein complex, and that it is via this complex that they can bind the promoter of <span class="math inline">\(C\)</span> to promote its expression. Either on its own cannot do this.</p>
 <p>The <code>ODEgeneRegulation()</code> function encodes this regulation with an ordinary differential equation that requires several parameters. On the other hand, <code>logicalRule()</code> only needs the logical operator relating the input genes.</p>
 <p><strong>ODE implementation</strong></p>
-<p><span class="math inline">\(\frac{dC}{dt}=p\frac{A^n}{K^n+A^n}.\frac{B^n}{K^n+B^n}-dC\)</span></p>
+<center>
+<span class="math inline">\(\frac{dC}{dt}=p\frac{A^n}{K^n+A^n}.\frac{B^n}{K^n+B^n}-dC\)</span>
+</center>
 <p>Where <span class="math inline">\(p\)</span> is the production rate, <span class="math inline">\(K\)</span> is the half saturation constant (represents the affinity of a TF to the promoter), <span class="math inline">\(n\)</span> is the cooperativity of transcription factor binding, we assumed is the same for <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, <span class="math inline">\(d\)</span> is the decay rate.</p>
 <p><strong>Logical rule implementation</strong></p>
-<p><span class="math inline">\(C_{t+1}=A_t\)</span> &amp; <span class="math inline">\(B_t\)</span></p>
+<center>
+<span class="math inline">\(C_{t+1}=A_t\)</span> &amp; <span class="math inline">\(B_t\)</span>
+</center>
 <p>Running the code will produce a plot showing the value of <span class="math inline">\(C\)</span> for different combination of values of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. Both implementations of this regulatory interaction produce qualitatively the same effect, i.e.&nbsp;<span class="math inline">\(C\)</span> is active when both <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are active. Yet, the ODE version recovers quantitative differences in <span class="math inline">\(C\)</span> activity with values higher than 1. Notice that the exploration values for the ODE model is 11 values [0-10], while for a Boolean model is 2 (0 or 1).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -633,7 +637,7 @@ window.Quarto = {
 <p><span class="theorem-title"><strong>Exercise 7.1 (Comparing ODEs and Boolean)</strong></span> Why is the activity of <span class="math inline">\(C\)</span> higher in the ODE output than the Boolean one?</p>
 </div>
 <div id="exr-non" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7.2 (Altorithmic thinking:)</strong></span> Modify the code to implement different regulatory functions with the ODE and Boolean models. You need to modify the logical operator in the Boolean section, and to modify the <span class="math inline">\(doutputC\)</span> equation in the <code>ODEgeneRegulation</code> function. You can also change the parameters in the ODE to see how that changes the activity of <span class="math inline">\(C\)</span>:</p>
+<p><span class="theorem-title"><strong>Exercise 7.2 (Altorithmic thinking:)</strong></span> Modify the code to implement different regulatory functions with the ODE and Boolean models. You need to modify the logical operator in the Boolean section, and to modify the <span class="math inline">\(doutputC\)</span> equation in the <code>ODEgeneRegulation</code> function (Search for Question 1 to know where in the code). Change the parameters in the ODE to see how that changes the activity of <span class="math inline">\(C\)</span>:</p>
 <p><strong>Regulatory functions: </strong></p>
 <ol type="1">
 <li><p>Either <code>A</code> or <code>B</code> can activate <code>C</code>.</p></li>
@@ -641,12 +645,11 @@ window.Quarto = {
 <li><p><code>A</code> and <code>B</code> together repress <code>C</code>.</p></li>
 <li><p><code>A</code> represses <code>C</code> and <code>B</code> activates it.</p></li>
 <li><p><code>A</code> or <code>B</code> can activate <code>C</code>, but not when both are active at the same time.</p></li>
-<li><p>Include an extra input variable, and make a multi-dimensional logical gate, or try any other biological scenario yon can think of.</p></li>
+<li><p>Include an extra input variable <code>D</code>, and make a multi-dimensional logical gate, or try any other biological scenario you can think of.</p></li>
 </ol>
 </div>
 <div id="exr-non" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7.3 (Biology)</strong></span> Is there a logical gate that can be better represented with an ODE than with Boolean logic? Give an<br>
-examples of biological regulatory interactions that can be described with each logical gate?</p>
+<p><span class="theorem-title"><strong>Exercise 7.3 (Biology)</strong></span> Give an example of biological scenarios (regulatory interactions) that can be described by each logical gate? Is there a logical gate that can be better represented with an ODE than with Boolean logic?</p>
 </div>
 </section>
 <section id="gene-regulatory-network" class="level2" data-number="7.2">

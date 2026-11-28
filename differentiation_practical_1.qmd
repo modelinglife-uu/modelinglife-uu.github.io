@@ -31,13 +31,13 @@ The `ODEgeneRegulation()` function encodes this regulation with an ordinary diff
 
 **ODE implementation**
 
-$\frac{dC}{dt}=p\frac{A^n}{K^n+A^n}.\frac{B^n}{K^n+B^n}-dC$
+<center>$\frac{dC}{dt}=p\frac{A^n}{K^n+A^n}.\frac{B^n}{K^n+B^n}-dC$</center>
 
 Where $p$ is the production rate, $K$ is the half saturation constant (represents the affinity of a TF to the promoter), $n$ is the cooperativity of transcription factor binding, we assumed is the same for $A$ and $B$, $d$ is the decay rate. 
 
 **Logical rule implementation**
 
-$C_{t+1}=A_t$ & $B_t$
+<center>$C_{t+1}=A_t$ & $B_t$</center>
 
 Running the code will produce a plot showing the value of $C$ for different combination of values of $A$ and $B$. Both implementations of this regulatory interaction produce qualitatively the same effect, i.e. $C$ is active when both $A$ and $B$ are active. Yet, the ODE version recovers quantitative differences in $C$ activity with values higher than 1. Notice that the exploration values for the ODE model is 11 values [0-10], while for a Boolean model is 2 (0 or 1). 
 
@@ -66,8 +66,8 @@ Running the code will produce a plot showing the value of $C$ for different comb
 
 Modify the code to implement different regulatory functions with the ODE and Boolean models. 
 You need to modify the logical operator in the Boolean section, and to modify the $doutputC$ 
-equation in the `ODEgeneRegulation` function. You can also change the parameters in the ODE 
-to see how that changes the activity of $C$: 
+equation in the `ODEgeneRegulation` function (Search for Question 1 to know where in the code). 
+Change the parameters in the ODE to see how that changes the activity of $C$: 
 
 **Regulatory functions: **
 
@@ -81,8 +81,8 @@ to see how that changes the activity of $C$:
 
 5. `A` or `B` can activate `C`, but not when both are active at the same time. 
 
-6. Include an extra input variable, and make a multi-dimensional logical gate, or 
-try any other biological scenario yon can think of.
+6. Include an extra input variable `D`, and make a multi-dimensional logical gate, or 
+try any other biological scenario you can think of.
 
 :::
 
@@ -119,8 +119,9 @@ try any other biological scenario yon can think of.
 
 ## Biology 
 
-Is there a logical gate that can be better represented with an ODE than with Boolean logic? Give an  
-examples of biological regulatory interactions that can be described with each logical gate? 
+Give an example of biological scenarios (regulatory interactions) that can be 
+described by each logical gate? Is there a logical gate that can be better represented with 
+an ODE than with Boolean logic? 
 
 :::
 
@@ -128,7 +129,7 @@ examples of biological regulatory interactions that can be described with each l
 
   > **Answer** 
   > All logical gates can be modelled correctly with either approach. With Boolean models 
-  > we look quantitative resolution, with ODE we can model many more values than 0 and 1. Whether
+  > we lack quantitative resolution, with ODE we can model many more values than 0 and 1. Whether
   > one or the other is better, depends on what do you want to answer with the model.
   > 
   > Biological examples that can be modelled with the logical gates: 

@@ -354,13 +354,14 @@ def rootNetworkAsynchronous(parameters):
 :::
 
 ::: {.content-visible when-meta="params.show_answers"}
-  > **Answer** In both cases $C$ has maximum activity when both $A$ and $B$ are active/expressed. 
-  > Whereas in a Boolean model the activity of the variables can be either 0 or 1 and thus we only 
-  > see $C$ =1, in an ODE the variables can have continuous values with the maximum level determined 
-  > by the production and the decay rate parameters ($p/d$). This is the reason $C$ has values close 
-  > to 5 in the ODE output. According to the parameters we picked $p/d = 10$. $C$ reaches this 
-  > level if you run the simulation for longer and reduce $K$.
-  > 
+  > **Answer** The two functions model the same network, but differ in how the state of the
+  > nodes is updated: the first one uses the synchronous approach updating all genes every 
+  > timestep, which may not be realistic as transcription, translation and protein degradation 
+  > do not necessarily occur at the same rate for all modelled genes, and these processes are
+  > inherently noisy. 
+  > Thus, asynchronously updating the variables is a good idea. The asynchronous updating 
+  > function introduces a probability of update (95%) to each variable in 
+  > the simulation. This means the variables might not be all updated each timestep. 
   > 
   
 :::
@@ -495,11 +496,7 @@ updating does.
 
 :::{.content-visible when-meta="params.show_answers"}
 
-  > **Answer** The synchronous approach updates all genes every timestep, which may not be realistic as transcription,
-  > translation and protein degradation do not necessarily occur at the same rate for all modelled genes, and these
-  > processes are inherently noisy. Thus, asynchronously updating the variables is a good idea.
-  > The asynchronous updating function introduces a probability of update (95%) to each variable in 
-  > the simulation. This means the variables might not be all updated each timestep. The initial condition 
+  > **Answer** The initial condition 
   > converges to a cyclic attractor in the synchronous updating scheme, and to a fixed
   > point attractor in the asynchronous scheme. This means the cyclic 
   > behaviour recovered with the synchronous updating scheme was an artifact of updating all the variable at 

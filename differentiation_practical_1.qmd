@@ -157,6 +157,19 @@ Now let's move to a network model made of many individual regulatory interaction
 This model includes many regulatory interactions discovered for the cells of plant roots through years
 of experimental research. Here, all this knowledge is encoded as logical rules. 
 
+The model consists of 18 variables representing transcription factors, hormones, 
+peptides. Look at the `rootNetwork()` function below. This function defines the 
+state of 18 variables (CK, ARR1, SHY2, AUXIAAR, etc.) based on an input stored in 
+`parameters`, then it updates the state of each variable using the logical operators 
+$AND$, $OR$ and $NOT$; the result is stored in `w_variable`. The function returns 
+the update state `w_variable` for each of the 18 variables. See below two 
+functions encoding the same network. 
+
+:::{#exr-non}
+## Comparing ODEs and Boolean
+
+ Why is the activity of $C$ higher in the ODE output than the Boolean one? 
+
 ::: {.callout-note collapse="true"}
 ## Function: Boolean network - Root
 
@@ -210,137 +223,7 @@ def rootNetwork(parameters):
     w_CLE40 = 1-SHR
     return(w_CK,w_ARR1,w_SHY2,w_AUXIAAR,w_ARFR,w_ARF10,w_ARF5,w_XAL1,w_PLT,w_AUX,w_SCR,w_SHR,w_MIR165,w_PHB,w_JKD,w_MGP,w_WOX5,w_CLE40)
 
-```
-:::
 
-The model consists of 18 variables representing transcription factors, hormones, 
-peptides. Look at the `rootNetwork()` function below. This function defines the 
-state of 18 variables (CK, ARR1, SHY2, AUXIAAR, etc.) based on an input stored in 
-`parameters`, then it updates the state of each variable using the logical operators 
-$AND$, $OR$ and $NOT$; the result is stored in `w_variable`. The function returns 
-the update state `w_variable` for each of the 18 variables.  
-
-### Time course simulation
-To solve this Boolean network we have to first define an initial condition for each of these 18 variables, and then update their state using the logical functions stored in `rootNetwork`. We will repeat this updating for a given number of time steps (`timesteps`). This network has a total of 2^18 initial conditions, we are going to explore one of them at random by initializing the state of the variables with 0 or 1. 
-First, we need to input the initial condition of the variables to `rootNetwork()` 
-using `parameters`. Next, we save the output of this function as the new current 
-state. We repeat this procedure iteratively for as many time steps as we defined, 
-saving in a matrix the time course of the simulation. This can be done using a 
-for loop as shown in the function `TimecourseSimulation`:
-
-::: {.callout-note collapse="true"}
-## Function: timecourse simulation (remember to call it in the Execution part of the code)
-```python
-def TimecourseSimulation(network="synchronous",initial_condition=None):
-    """Simulate and plot the root gene regulatory network over time.
-    Inputs: network: Update scheme, either "synchronous" or "asynchronous".
-        initial_condition: Optional sequence of 18 binary values specifying
-            the starting state in network-variable order. If None, a random
-            binary initial state is generated.
-    Outputs: Displays the Boolean timecourse heatmap and saves it to
-        'output/1-boolean-IC-timecourse.png'. Returns None.
-    """
-    
-    update_functions = {
-        "synchronous": rootNetwork,
-        "asynchronous": rootNetworkAsynchronous,
-    }
-    if network not in update_functions:
-        raise ValueError('network must be "rootNetwork" or "RootNetworkAsynchronous".')
-    update_network = update_functions[network]
-
-    timesteps=20
-    variables=18
-    # Create the timecourse matrix for the updating of the Boolean network. The first row stores a random 
-    # binary initial state for all 18 variables, and each subsequent row is obtained by updating the
-    # network from the previous state according to the logical rules encoded in rootNetwork().
-    # This simulates how the gene regulatory network evolves over time from a random starting point.
-    matrix = np.zeros((timesteps+1, variables), dtype=int)
-    if initial_condition is None:
-        matrix[0,:] = np.random.randint(0, 2, size=variables)
-    else:
-        initial_condition = np.asarray(initial_condition)
-        if initial_condition.shape != (variables,) or not np.isin(initial_condition, [0, 1]).all():
-            raise ValueError("initial_condition must contain exactly 18 binary values (0 or 1).")
-        matrix[0,:] = initial_condition
-    for i in range(timesteps):
-        # Pass the current state of all variables to the update function so it can compute the next
-        # state of the network based on the Boolean rules.
-        parameters= {'CK': matrix[i,0], 'ARR1': matrix[i,1], 'SHY2': matrix[i,2], 'AUXIAAR': matrix[i,3], 'ARFR': matrix[i,4], 'ARF10': matrix[i,5], 'ARF5': matrix[i,6], 'XAL1': matrix[i,7], 'PLT': matrix[i,8], 'AUX': matrix[i,9], 'SCR': matrix[i,10], 'SHR': matrix[i,11], 'MIR165': matrix[i,12], 'PHB': matrix[i,13], 'JKD': matrix[i,14], 'MGP': matrix[i,15], 'WOX5': matrix[i,16], 'CLE40': matrix[i,17]}
-        # Save the updated Boolean state for the next time step in the matrix.
-        matrix[i+1, :] = update_network(parameters) # Save the output in i+1
-    plotBooleanTimecourse(matrix,timesteps)
-
-```
-:::
-
-Use the function `plotBooleanTimecourse()` to make a heatmap plot of how each variable in the network 
-is updated in the simulated timesteps. 30 timesteps is probably enough for this network to reach an attractor. 
-
-::: {.callout-note collapse="true"}
-## Function: plotting the timecourse simulation
-```python
-def plotBooleanTimecourse(matrix,timesteps):
-    """Plot the boolean network timecourse.
-
-    Input:
-        matrix: 2D array with rows representing time steps and columns representing
-            variables (CK, ARR1, SHY2, ... CLE40); expected values are 0/1.
-        timesteps: number of time steps to plot.
-
-    Output:
-        Saves a heatmap to 'output/1-boolean-IC-timecourse.png' and displays it.
-        Returns nothing.
-    """
-    plt.figure(figsize=(16, 8))
-    variable_names = ['CK', 'ARR1', 'SHY2', 'AUXIAAR', 'ARFR', 'ARF10', 'ARF5', 'XAL1', 
-                  'PLT', 'AUX', 'SCR', 'SHR', 'MIR165', 'PHB', 'JKD', 'MGP', 'WOX5', 'CLE40']
-    sns.heatmap(matrix, cmap="viridis", cbar=True, xticklabels=variable_names, cbar_kws={"ticks": [0, 1]})
-    #sns.heatmap(matrix, cmap=sns.color_palette(["red", "green"], as_cmap=True), cbar=True, xticklabels=variable_names, cbar_kws={"ticks": [0, 1]})
-    plt.grid(visible=True, which='both', axis='both', color='white', linewidth=0.5)
-    plt.xticks(np.arange(len(variable_names)), variable_names, rotation=90)
-    plt.yticks(np.arange(timesteps+1), np.arange(timesteps+1))
-    plt.xlabel("variables")
-    plt.ylabel("Timesteps")
-    plt.title("Boolean Network Timecourse")
-    plt.savefig("output/1-boolean-IC-timecourse.png", dpi=300, bbox_inches='tight')
-    plt.show()
-
-```
-Run the program several times. Does the attractor recovered is always the same? 
-How many different attractors does the model recover?
-
-:::
-
-
-:::{.content-visible when-meta="params.show_answers"}
-
-  > ![Timecourse simulations](images/0-timecourse.png){#vegmini1}
-  > The output might be different every time you run the model. That is because this
-  > network has 6 different attractors 
-   
-
-:::
-
-:::{#exr-non}
-## Algorithmic thinking
-
-Now we are going to test the robustness of the attractors to the updating scheme. 
-Give `TimecourseSimulation` the following as initial condition: 
-
-```python
-[0,1,1,0,1,1,0,0,1,0,1,1,1,1,1,0,1,0]
-```
-
-And solve using "synchronous" and then "asynchronous" option. (copy into your code the
-function below). Compare the output in each case. What happens and why? Look at what 
-the code in the function `rootNetworkAsynchronous` to understand what the asynchronous 
-updating does. 
-:::
-
-::: {.callout-note collapse="true"}
-## Root network asynchronous updating
-```python
 def rootNetworkAsynchronous(parameters):
     """Perform one probabilistic asynchronous update of the root gene network.
 
@@ -466,6 +349,147 @@ def rootNetworkAsynchronous(parameters):
     else:
         w_CLE40 = CLE40
     return(w_CK,w_ARR1,w_SHY2,w_AUXIAAR,w_ARFR,w_ARF10,w_ARF5,w_XAL1,w_PLT,w_AUX,w_SCR,w_SHR,w_MIR165,w_PHB,w_JKD,w_MGP,w_WOX5,w_CLE40)
+```
+:::
+:::
+
+::: {.content-visible when-meta="params.show_answers"}
+  > **Answer** In both cases $C$ has maximum activity when both $A$ and $B$ are active/expressed. 
+  > Whereas in a Boolean model the activity of the variables can be either 0 or 1 and thus we only 
+  > see $C$ =1, in an ODE the variables can have continuous values with the maximum level determined 
+  > by the production and the decay rate parameters ($p/d$). This is the reason $C$ has values close 
+  > to 5 in the ODE output. According to the parameters we picked $p/d = 10$. $C$ reaches this 
+  > level if you run the simulation for longer and reduce $K$.
+  > 
+  > 
+  
+:::
+
+
+### Time course simulation
+To solve this Boolean network we have to first define an initial condition for each of these 18 variables, and then update their state using the logical functions stored in `rootNetwork`. We will repeat this updating for a given number of (`timesteps`). This network has a total of 2^18 initial conditions, we are going to explore one of them at random by initializing the state of the variables with 0 or 1. 
+
+First, we need to input the initial condition of the variables to `rootNetwork()` 
+using `parameters`. Next, we save the output of this function as the new current 
+state. We repeat this procedure iteratively for as many time steps as we defined, 
+saving in a matrix the time course of the simulation. This can be done using a 
+for loop as shown in the function `TimecourseSimulation`:
+
+::: {.callout-note collapse="true"}
+## Function: timecourse simulation (**call it in the Execution part of the code**)
+```python
+def TimecourseSimulation(network="synchronous",initial_condition=None):
+    """Simulate and plot the root gene regulatory network over time.
+    Inputs: network: Update scheme, either "synchronous" or "asynchronous".
+        initial_condition: Optional sequence of 18 binary values specifying
+            the starting state in network-variable order. If None, a random
+            binary initial state is generated.
+    Outputs: Displays the Boolean timecourse heatmap and saves it to
+        'output/1-boolean-IC-timecourse.png'. Returns None.
+    """
+    
+    update_functions = {
+        "synchronous": rootNetwork,
+        "asynchronous": rootNetworkAsynchronous,
+    }
+    if network not in update_functions:
+        raise ValueError('network must be "rootNetwork" or "RootNetworkAsynchronous".')
+    update_network = update_functions[network]
+
+    timesteps=20
+    variables=18
+    # Create the timecourse matrix for the updating of the Boolean network. The first row stores a random 
+    # binary initial state for all 18 variables, and each subsequent row is obtained by updating the
+    # network from the previous state according to the logical rules encoded in rootNetwork().
+    # This simulates how the gene regulatory network evolves over time from a random starting point.
+    matrix = np.zeros((timesteps+1, variables), dtype=int)
+    if initial_condition is None:
+        matrix[0,:] = np.random.randint(0, 2, size=variables)
+    else:
+        initial_condition = np.asarray(initial_condition)
+        if initial_condition.shape != (variables,) or not np.isin(initial_condition, [0, 1]).all():
+            raise ValueError("initial_condition must contain exactly 18 binary values (0 or 1).")
+        matrix[0,:] = initial_condition
+    for i in range(timesteps):
+        # Pass the current state of all variables to the update function so it can compute the next
+        # state of the network based on the Boolean rules.
+        parameters= {'CK': matrix[i,0], 'ARR1': matrix[i,1], 'SHY2': matrix[i,2], 'AUXIAAR': matrix[i,3], 'ARFR': matrix[i,4], 'ARF10': matrix[i,5], 'ARF5': matrix[i,6], 'XAL1': matrix[i,7], 'PLT': matrix[i,8], 'AUX': matrix[i,9], 'SCR': matrix[i,10], 'SHR': matrix[i,11], 'MIR165': matrix[i,12], 'PHB': matrix[i,13], 'JKD': matrix[i,14], 'MGP': matrix[i,15], 'WOX5': matrix[i,16], 'CLE40': matrix[i,17]}
+        # Save the updated Boolean state for the next time step in the matrix.
+        matrix[i+1, :] = update_network(parameters) # Save the output in i+1
+    plotBooleanTimecourse(matrix,timesteps)
+
+```
+:::
+
+We use the function `plotBooleanTimecourse()` to make a heatmap plot of how each variable in 
+the network is updated in the simulated timesteps. 30 timesteps is probably enough for this 
+network to reach an attractor. 
+
+::: {.callout-note collapse="true"}
+## Function: plotting the timecourse simulation
+```python
+def plotBooleanTimecourse(matrix,timesteps):
+    """Plot the boolean network timecourse.
+
+    Input:
+        matrix: 2D array with rows representing time steps and columns representing
+            variables (CK, ARR1, SHY2, ... CLE40); expected values are 0/1.
+        timesteps: number of time steps to plot.
+
+    Output:
+        Saves a heatmap to 'output/1-boolean-IC-timecourse.png' and displays it.
+        Returns nothing.
+    """
+    plt.figure(figsize=(16, 8))
+    variable_names = ['CK', 'ARR1', 'SHY2', 'AUXIAAR', 'ARFR', 'ARF10', 'ARF5', 'XAL1', 
+                  'PLT', 'AUX', 'SCR', 'SHR', 'MIR165', 'PHB', 'JKD', 'MGP', 'WOX5', 'CLE40']
+    sns.heatmap(matrix, cmap="viridis", cbar=True, xticklabels=variable_names, cbar_kws={"ticks": [0, 1]})
+    #sns.heatmap(matrix, cmap=sns.color_palette(["red", "green"], as_cmap=True), cbar=True, xticklabels=variable_names, cbar_kws={"ticks": [0, 1]})
+    plt.grid(visible=True, which='both', axis='both', color='white', linewidth=0.5)
+    plt.xticks(np.arange(len(variable_names)), variable_names, rotation=90)
+    plt.yticks(np.arange(timesteps+1), np.arange(timesteps+1))
+    plt.xlabel("variables")
+    plt.ylabel("Timesteps")
+    plt.title("Boolean Network Timecourse")
+    plt.savefig("output/1-boolean-IC-timecourse.png", dpi=300, bbox_inches='tight')
+    plt.show()
+
+```
+Run the program several times. Does the attractor recovered is always the same? 
+How many different attractors does the model recover?
+
+:::
+
+
+:::{.content-visible when-meta="params.show_answers"}
+
+  > ![Timecourse simulations](images/0-timecourse.png){#vegmini1}
+  > The output might be different every time you run the model. That is because this
+  > network has 6 different attractors 
+   
+
+:::
+
+:::{#exr-non}
+## Algorithmic thinking
+
+Now we are going to test the robustness of the attractors to the updating scheme. 
+Give `TimecourseSimulation` the following as initial condition: 
+
+```python
+[0,1,1,0,1,1,0,0,1,0,1,1,1,1,1,0,1,0]
+```
+
+And solve using "synchronous" and then "asynchronous" option. (copy into your code the
+function below). Compare the output in each case. What happens and why? Look at what 
+the code in the function `rootNetworkAsynchronous` to understand what the asynchronous 
+updating does. 
+:::
+
+::: {.callout-note collapse="true"}
+## Root network asynchronous updating
+```python
+
 ```
 :::
 

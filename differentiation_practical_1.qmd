@@ -25,7 +25,7 @@ in the #Execution part.
 
 ## Regulatory interactions
 
-In the `main` you have a Boolean and an ODE model to simulate an $AND$ gate where the variable $A$ and variable $B$ are both needed to positively regulate $C$. This could represent that $A$ and $B$ are transcription factors that form a protein complex, and that it is via this complex that they can bind the promoter of $C$ to promote its expression. 
+In the `main` function you have code that simulates, with a Boolean and an ODE model, an $AND$ gate where the variable $A$ and variable $B$ are both needed to positively regulate $C$. This could represent that $A$ and $B$ are transcription factors that form a protein complex, and that it is via this complex that they can bind the promoter of $C$ to promote its expression. Either on its own cannot do this.
 
 While `ODEgeneRegulation()` encodes this regulation with an ordinary differential equation that 
 requires several parameters, `logicalRule()` only needs the logical operator relating the input genes. 

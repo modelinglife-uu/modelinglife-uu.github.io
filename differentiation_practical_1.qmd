@@ -381,8 +381,10 @@ saving in a matrix the time course of the simulation. This is then visualized as
 of how each variable in the network is updated in the simulated timesteps. 30 timesteps is  
 enough for this network to reach an attractor.
 
-Run the program several times. Does the attractor recovered is always the same? 
-How many different attractors does the model recover?
+Run the program several times defining only `network="synchronous"`. 
+
+**Does the attractor recovered is always the same? 
+How many different attractors does the model recover?**
 
 ::: {.callout-note collapse="true"}
 ## Function: timecourse simulation (**call it in the Execution part of the code**)
@@ -447,7 +449,7 @@ def TimecourseSimulation(network="synchronous",initial_condition=None):
 
   > ![Timecourse simulations](images/0-timecourse.png){#vegmini1}
   > The output might be different every time you run the model. That is because this
-  > network has 6 different attractors 
+  > network has 6 different attractors and each time one is solved at random
    
 
 :::
@@ -462,8 +464,7 @@ Give `TimecourseSimulation` the following as initial condition:
 [0,1,1,0,1,1,0,0,1,0,1,1,1,1,1,0,1,0]
 ```
 
-And solve using "synchronous" and then "asynchronous" option. (copy into your code the
-function below). Compare the output in each case. What happens and why? Look at what 
+And solve using "synchronous" and then "asynchronous" option. Compare the output in each case. What happens and why? Look at what 
 the code in the function `rootNetworkAsynchronous` to understand what the asynchronous 
 updating does. 
 :::

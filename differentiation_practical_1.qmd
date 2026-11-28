@@ -899,12 +899,21 @@ Do the attractors match those recovered with the Boolean network?
   > remains discrete.. 
 :::
 
-Now let’s use the model to study cell differentiation routes of root cells. Let’s 
-start in the following initial condition (`initial_condition`), and find a change in a 
-variable that produce a jump to another attractor (`end_condition`). For this you can simply 
-flip the activity of a gene in the initial condition (from $0→1$ or $1→0$) and see 
-the final attractor matches the desired end state. This simulated change mimics 
-how an environmental signal may impinge in the regulatory network. 
+Now let’s use the model to study cell differentiation routes of root cells. Starting
+from a given initial condition we can use the model to find the change in a 
+variable that produce a jump to another attractor. For this you can simply 
+flip the activity of a gene in the initial condition (from $0→1$ or $1→0$). This 
+simulated change mimics how an environmental signal may impinge in the regulatory network. 
+
+:::{#exr-non}
+
+## Algorithmic thinking / biology
+Use the following initial and end conditions, and simulate bitflips in the initial 
+condition to test how they affect the attractor.
+
+`initial_condition=[0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,0,1,0] # QC` 
+
+`end_condition=[1,1,0,0,1,1,1,1,1,1,0,0,1,0,0,0,0,1] # Endodermis`
 
 Use the function below that already has a nice plotting to monitor if the initial and
 end attractors match:
@@ -912,7 +921,7 @@ end attractors match:
 ::: {.callout-note collapse="true"}
 ## Function: Jumping from one attractor to another
 ```python
-def ODErootTransition(timeSimulation, timestep, initial_condition, end_condition, decayrate=1, h=50):
+def ODErootTransition(timeSimulation=10, timestep=0.1, initial_condition, end_condition, decayrate=1, h=50):
     """Simulate the root-network ODE and compare its final state with a target.
 
     Inputs: duration, timestep, 18-value initial and target states, decay rate,
@@ -963,14 +972,6 @@ def ODErootTransition(timeSimulation, timestep, initial_condition, end_condition
 ```
 :::
 
-:::{#exr-non}
-
-## Algorithmic thinking / biology
-Use the following initial and end conditions: 
-
-`initial_condition=[0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,0,1,0] # QC` 
-
-`end_condition=[1,1,0,0,1,1,1,1,1,1,0,0,1,0,0,0,0,1] # Endodermis`
 
 What regulator causes the transition from the QC to the Endodermis attractors? 
 How many variables change their activity between the initial and final state? 

@@ -1238,7 +1238,11 @@ enough for this network to reach an attractor.</p>
 <div id="exr-non" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7.12 (Modeling choices)</strong></span> Do the attractors match those recovered with the Boolean network?</p>
 </div>
-<p>Now let’s use the model to study cell differentiation routes of root cells. Let’s start in the following initial condition (<code>initial_condition</code>), and find a change in a variable that produce a jump to another attractor (<code>end_condition</code>). For this you can simply flip the activity of a gene in the initial condition (from <span class="math inline">\(0→1\)</span> or <span class="math inline">\(1→0\)</span>) and see the final attractor matches the desired end state. This simulated change mimics how an environmental signal may impinge in the regulatory network.</p>
+<p>Now let’s use the model to study cell differentiation routes of root cells. Starting from a given initial condition we can use the model to find the change in a variable that produce a jump to another attractor. For this you can simply flip the activity of a gene in the initial condition (from <span class="math inline">\(0→1\)</span> or <span class="math inline">\(1→0\)</span>). This simulated change mimics how an environmental signal may impinge in the regulatory network.</p>
+<div id="exr-non" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.13 (Algorithmic thinking / biology)</strong></span> Use the following initial and end conditions, and simulate bitflips in the initial condition to test how they affect the attractor.</p>
+<p><code>initial_condition=[0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,0,1,0] # QC</code></p>
+<p><code>end_condition=[1,1,0,0,1,1,1,1,1,1,0,0,1,0,0,0,0,1] # Endodermis</code></p>
 <p>Use the function below that already has a nice plotting to monitor if the initial and end attractors match:</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
@@ -1303,10 +1307,6 @@ enough for this network to reach an attractor.</p>
 </div>
 </div>
 </div>
-<div id="exr-non" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7.13 (Algorithmic thinking / biology)</strong></span> Use the following initial and end conditions:</p>
-<p><code>initial_condition=[0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,0,1,0] # QC</code></p>
-<p><code>end_condition=[1,1,0,0,1,1,1,1,1,1,0,0,1,0,0,0,0,1] # Endodermis</code></p>
 <p>What regulator causes the transition from the QC to the Endodermis attractors? How many variables change their activity between the initial and final state? How would you test this model prediction experimentally?</p>
 </div>
 <div id="exr-non" class="theorem exercise">

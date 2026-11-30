@@ -626,11 +626,13 @@ window.Quarto = {
 </ol>
 </div>
 <div id="exr-test" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.6 (Biology)</strong></span> Describe how the model behaves and why. Reverse the effect of FGF and see how that affects the patterning? What is the effect of FGF on the clock?</p>
+<p><span class="theorem-title"><strong>Exercise 6.6 (Biology)</strong></span> Describe how the model behaves and why. What is the effect of FGF on the clock?</p>
+<!--Reverse the effect of FGF and see how 
+that affects the patterning? -->
 </div>
 <div id="exr-test" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6.7 (Biology &amp; Programming)</strong></span> The oscillations slow down, yet they persist… Somitogenesis requires stable somites, indicating something is still missing in the model. That is a means to transform the temporal oscillations in the right-most end of the tissue (posterior) into a spatial pattern of cells at the left (anterior end). In the French Flag morphogen gradient lecture we discussed that memory mechanisms are important to stabilize spatial patterns. Particularly important when the start up signal that broke the symmetry and initialized patterning is gone. It turns out that such a memorization/stabilization mechanism is also essential to convert oscillations to stripes (somites!).</p>
-<p>7.a. In <code>WC06_clock_and_FGFgradient_memory.py</code> we added an extra ‘memory’ molecule <span class="math inline">\(M\)</span> as a new attribute to the Class <code>Cell</code>, which value is inherited from the mother cell upon division. The code already includes the visualization of <span class="math inline">\(M\)</span>. Write your own code to update the function <code>run_clocks</code> in the class <code>Tissue</code>: define <span class="math inline">\(M\)</span> regulation and how <span class="math inline">\(M\)</span> controls the clock updating. Remember that memory requires bistability, which can be achieved if the memory molecule <span class="math inline">\(M\)</span> has a non-linear saturating positive feedback on itself. What happens when initializing <span class="math inline">\(M\)</span> with different values (try low and high values)?</p>
+<p>7.a. In <code>WC06_clock_and_FGFgradient_memory.py</code> we added an extra ‘memory’ molecule <span class="math inline">\(M\)</span> as a new attribute to the Class <code>Cell</code>, which value is inherited from the mother cell upon division. The code already includes the visualization of <span class="math inline">\(M\)</span>. Write your own code to update the function <code>run_clocks</code> in the class <code>Tissue</code>: define <span class="math inline">\(M\)</span> regulation. <!---and how $M$ controls the clock updating. --> Remember that memory requires bistability, which can be achieved if the memory molecule <span class="math inline">\(M\)</span> has a non-linear saturating positive feedback on itself. What happens when initializing <span class="math inline">\(M\)</span> with different values (try low and high values)?</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -661,6 +663,7 @@ window.Quarto = {
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>7.c. Since oscillations occur in the posterior end, and stripe formation occurs at the anterior end, we can use <span class="math inline">\(FGF\)</span> as molecular information to define where the memorization occurs. Specifically, we should constrain memorization to occur only below a certain <span class="math inline">\(FGF\)</span> value. Implement this in the code. How does this change <span class="math inline">\(M\)</span> expression in the tissue?</p>
+<p>Hint: memorization means you should also stop the updating of the clock.</p>
 </div>
 </div>
 </div>

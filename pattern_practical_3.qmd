@@ -256,8 +256,10 @@ following questions:
 
 ## Biology
 
-Describe how the model behaves and why. Reverse the effect of FGF and see how 
-that affects the patterning? What is the effect of FGF on the clock?
+Describe how the model behaves and why. What is the effect of FGF on the clock?
+
+<!--Reverse the effect of FGF and see how 
+that affects the patterning? -->
 :::
 
 ::: {.content-visible when-meta="params.show_answers"}
@@ -293,7 +295,7 @@ to stripes (somites!).
 molecule  $M$ as a new attribute to the Class `Cell`, which value is inherited 
 from the mother cell upon division. The code already includes the visualization 
 of $M$. Write your own code to update the function `run_clocks` in the 
-class `Tissue`: define $M$ regulation and how $M$ controls the clock updating. 
+class `Tissue`: define $M$ regulation. <!---and how $M$ controls the clock updating. -->
 Remember that memory requires bistability, which can be achieved if the memory 
 molecule $M$ has a non-linear saturating positive feedback on itself. 
 What happens when initializing $M$ with different values (try low and high values)?
@@ -322,6 +324,8 @@ the memorization occurs. Specifically, we should constrain memorization to occur
 only below a certain $FGF$ value. Implement this in the code. How does this 
 change $M$ expression in the tissue?
 
+Hint: memorization means you should also stop the updating of the clock.
+
 :::
 
 ::: {.callout-note collapse="true"}
@@ -330,7 +334,7 @@ change $M$ expression in the tissue?
 7.d. So in addition to memorization occurring only below a certain $FGF$ value, 
 it should also occur above another, lower $FGF$ value. This will constrain 
 memorization to limited temporal window that enables cells passing through 
-with a high  $p$ state to induce a high $M$ state, while cells with a low $p$ 
+with a high $p$ state to induce a high $M$ state, while cells with a low $p$ 
 state to not induce a high  $M$ state. Implement this lower $FGF$ threshold and 
 see if you get stable somite formation. Can you think of another way of achieving this?
 :::

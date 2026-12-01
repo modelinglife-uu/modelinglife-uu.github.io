@@ -689,6 +689,22 @@ Figure&nbsp;5.2: Scheme of the BSW model
 <p>In reality, the limb bud grows in both the proximo-distal and anterior-posterior direction. You can implement this by modifying the value of the growth rates <span class="math inline">\(vi\)</span> for proximo-distal growth and <span class="math inline">\(vj\)</span> for anterior-posterior growth.</p>
 <div id="exr-tur" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5.4 (Biology)</strong></span> Play with the relative size of these growth rates and study what happens. Compare the order of appearance of stripes to the experimental data in the paper (see Figure3F in the Raspopovic paper <span class="citation" data-cites="raspopovic2014digit">Raspopovic et al. (<a href="#ref-raspopovic2014digit" role="doc-biblioref">2014</a>)</span>).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Figure 3F. Credit: Raspopovic et al., 2014
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><a href="images/raspopovic3F.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/raspopovic3F.png" class="img-fluid"></a></p>
+</div>
+</div>
+</div>
 </div>
 <hr>
 </section>
@@ -866,7 +882,7 @@ def single_time_step(sox9, bmp, wnt,               # matrices with variables
 <p>Change the shape of the <span class="math inline">\(k4\)</span> and <span class="math inline">\(k7\)</span> gradients, and assess their effect on the patterning. You can set the minimum and maximum values, axis (x=horizontal, y=vertical) and direction (0=decreasing, 1=increasing). Search for “Question6” in the code to know where you need to make changes.</p>
 <p>Hint: Look in the supplement of the Raspopovic paper, <a href="https://www.science.org/doi/suppl/10.1126/science.1252960/suppl_file/raspopovic.sm.pdf">page 48, Fig 21 C</a>), left for the estimated change of <span class="math inline">\(k4\)</span> and <span class="math inline">\(k7\)</span> across the tissue.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -875,9 +891,9 @@ def single_time_step(sox9, bmp, wnt,               # matrices with variables
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><a href="images/raspopovic.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/raspopovic.png" class="img-fluid"></a></p>
+<p><a href="images/raspopovic.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/raspopovic.png" class="img-fluid"></a></p>
 </div>
 </div>
 </div>
@@ -885,7 +901,7 @@ def single_time_step(sox9, bmp, wnt,               # matrices with variables
 <p>Describe along which axis (x or y), in which direction (0 or 1) and to what extent <span class="math inline">\(k4\)</span> and <span class="math inline">\(k7\)</span> are changing. Estimate the change in Turing pattern wavelength this results in.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -894,7 +910,7 @@ def single_time_step(sox9, bmp, wnt,               # matrices with variables
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Answer for k4</span></span>
@@ -919,7 +935,7 @@ def single_time_step(sox9, bmp, wnt,               # matrices with variables
 <h2 data-number="5.7" class="anchored" data-anchor-id="hoxd13-and-fgf"><span class="header-section-number">5.7</span> Hoxd13 and FGF</h2>
 <p>As mentioned above, the biological factors thought to underlie the variation in the <span class="math inline">\(k4\)</span> and <span class="math inline">\(k7\)</span> parameters are Hoxd13 and FGF. Hoxd13 is highly expressed in the distal domain of the paddle and not expressed elsewhere, and this expression domain is growing as the paddle grows. FGF is expressed from the distal edge of the paddle and <strong>spreads</strong> through diffusion. See <a href="https://www.science.org/doi/suppl/10.1126/science.1252960/suppl_file/raspopovic.sm.pdf">page 10, Fig S8A</a>); FGF is shown in green and Hoxd13 in red.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -928,9 +944,9 @@ def single_time_step(sox9, bmp, wnt,               # matrices with variables
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><a href="images/raspopovic2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/raspopovic2.png" class="img-fluid"></a></p>
+<p><a href="images/raspopovic2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="images/raspopovic2.png" class="img-fluid"></a></p>
 </div>
 </div>
 </div>
@@ -946,7 +962,7 @@ k7^* = k7 + k_{HF_{wnt}} * fgf(i,j) * hox(i,j)
 <p>Note that the code already defines the arrays for <code>hox</code> and <code>fgf</code>, as well as the decay and diffusion values for <code>fgf</code> are provided already in the code. Also note that <code>hox</code> and <code>fgf</code> each have a maximum value of 1.</p>
 <p>Hint: (1) Initialize the spatial distribution of Hox and FGF, (2) Model the diffusion of FGF, (3) model how the expression domain of Hox increases with growth, and (4) update your simulation loop to account for these new processes. Search for “Question 7: TODO” to know where in the code you need to implement changes.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -955,7 +971,7 @@ k7^* = k7 + k_{HF_{wnt}} * fgf(i,j) * hox(i,j)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">### Before</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    dbmp  <span class="op">=</span> dt<span class="op">*</span>( (Dbmp<span class="op">/</span>(dx<span class="op">*</span>dx))<span class="op">*</span>laplacian_bmp <span class="op">-</span> k4<span class="op">*</span>sox9 <span class="op">-</span> k5<span class="op">*</span>bmp )  </span>

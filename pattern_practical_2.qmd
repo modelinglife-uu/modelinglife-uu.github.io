@@ -291,6 +291,10 @@ Play with the relative size of these growth rates and study what happens. Compar
 the order of appearance of stripes to the experimental data in the paper (see 
 Figure3F in the Raspopovic paper @raspopovic2014digit).
 
+::: {.callout-note collapse="true"}
+### Figure 3F. Credit: Raspopovic et al., 2014
+![](images/raspopovic3F.png)
+:::
 :::
 
 :::{.content-visible when-meta="params.show_answers"}

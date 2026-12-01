@@ -664,44 +664,6 @@ temperatures. Which plant performs best? Which plant worst? Why is this?</p></li
 </div>
 </div>
 </div>
-<blockquote class="blockquote">
-<p><strong>Answer</strong> <!-- Bas: Nice to show add here an image of the plot they should've obtained --> a. See answer code <code>WC10_01_Environment_and_development_answers.py</code>. Call the photosynthesis and respiration functions for a range of temperatures (e.g.&nbsp;10-40°C). Do this outside the ODE simulation.</p>
-<ul>
-<li>Photosynthesis has an optimum around 25-30°C. Above that it slowly declines (94% at 35°C, 81% at 40°C).</li>
-<li>Respiration keeps rising exponentially with temperature (Q10). With Q10 = 2.5, it is 2.5 times higher at 35°C than at 25°C.</li>
-<li>So at high temperature, net carbon gain (photosynthesis minus respiration) drops sharply. Less carbon is left for growth.</li>
-</ul>
-</blockquote>
-<blockquote class="blockquote">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="images/Answer_1a.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Example plot 1a"><img src="images/Answer_1a.png" class="img-fluid figure-img" alt="Example plot 1a"></a></p>
-<figcaption>Example plot 1a</figcaption>
-</figure>
-</div>
-<ol start="2" type="a">
-<li>We plot the carbon <strong>concentration</strong> <span class="math inline">\(C_c = C/L\)</span> (carbon per leaf area), not total carbon <span class="math inline">\(C\)</span>.</li>
-</ol>
-<p>Leaf area grows in proportion to itself:</p>
-<p><span class="math inline">\(\frac{dL}{dt} = g\,L\)</span>, with <span class="math inline">\(g = G_{max}\frac{C_c}{C_c+K}\)</span></p>
-<p>When <span class="math inline">\(C_c\)</span> is constant, <span class="math inline">\(g\)</span> is constant, and <span class="math inline">\(L\)</span> grows exponentially: <span class="math inline">\(L(t) = L(0)\,e^{g t}\)</span>. <span class="math inline">\(L\)</span> never reaches a steady state, because the more leaf area there is, the faster it grows.</p>
-<p>Total carbon <span class="math inline">\(C\)</span> also keeps growing. Photosynthesis minus respiration (<span class="math inline">\(p - d\)</span>) is larger than the maximal growth rate <span class="math inline">\(G_{max}\)</span>, so growth can never use up all the carbon: <span class="math inline">\(\frac{dC}{dt} &gt; 0\)</span>.</p>
-<p>The <strong>ratio</strong> <span class="math inline">\(C_c = C/L\)</span> does reach a steady state. It stays constant when <span class="math inline">\(C\)</span> and <span class="math inline">\(L\)</span> grow equally fast (relative to their size):</p>
-<p><span class="math inline">\(\frac{1}{C}\frac{dC}{dt} = \frac{1}{L}\frac{dL}{dt}\)</span></p>
-<p>Fill in <span class="math inline">\(\frac{dC}{dt} = (p - d - g)\,L\)</span> and <span class="math inline">\(\frac{dL}{dt} = g\,L\)</span>:</p>
-<p><span class="math inline">\(\frac{(p - d - g)\,L}{C} = g \quad\Rightarrow\quad p - d - g = g\,C_c \quad\Rightarrow\quad p - d = g\,(1 + C_c)\)</span></p>
-<p>So the carbon produced per leaf area (<span class="math inline">\(p - d\)</span>) is used for growth (<span class="math inline">\(g\)</span>) and for filling the new leaf area with carbon (<span class="math inline">\(g\,C_c\)</span>). At 25°C (<span class="math inline">\(p = 1\)</span>, <span class="math inline">\(d = 0.2\)</span>, <span class="math inline">\(G_{max} = 0.25\)</span>, <span class="math inline">\(K = 2\)</span>) this gives <span class="math inline">\(C_c^* \approx 3.9\)</span>, as in the simulation.</p>
-<p>So carbon concentration equilibrates, while leaf area and total carbon keep growing exponentially.</p>
-<ol start="3" type="a">
-<li>See answer code <code>WC10_01_Environment_and_development_answers.py</code>. 25°C performs best and 35°C performs worst.</li>
-</ol>
-<ul>
-<li>At 15°C respiration is low, but photosynthesis is far below its optimum.</li>
-<li>At 25°C respiration is higher, but the gain in photosynthesis more than makes up for it.</li>
-<li>At 35°C photosynthesis is past its optimum and respiration is very high.</li>
-</ul>
-<p>Growth therefore needs both high photosynthesis <strong>and</strong> low respiration. <img src="images/Answer_1c.png" id="p7" class="img-fluid" alt="Example plot 1c"></p>
-</blockquote>
 <div id="exr-test" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10.2 (Mathematical &amp; Biological thinking - Hyponasty – Leaf angle increase)</strong></span> Until now we have investigated the effect of temperature on plants that do not respond to their environment, but plants do respond to their surroundings. Plants display a variety of responses to elevated temperature, and one of these is so-called leaf hyponasty in which leaves are positioned in a more upward orientation that is often accompanied by longer leaf stems (petioles) and smaller leaves (blades). Let us extend the model to include the orientation aspect of this hyponastic response to high temperature.</p>
 <ol type="a">
@@ -736,21 +698,6 @@ temperatures. Which plant performs best? Which plant worst? Why is this?</p></li
 </div>
 </div>
 </div>
-<blockquote class="blockquote">
-<!-- Bas: Can you add an image of the plot of A, and B...? -->
-<p><strong>Answer</strong></p>
-<ol type="a">
-<li>See answer code <code>WC10_02_Environment_and_development_answers.py</code>. If light comes from above, the effective leaf area is the leaf’s shadow on the ground (its projection on the horizontal plane):</li>
-</ol>
-<p><span class="math inline">\(L_{eff} = L \cos(\alpha)\)</span></p>
-<p>The steeper the leaf, the smaller the effective area, and the lower photosynthesis. For example, <span class="math inline">\(\cos(20°) = 0.94\)</span> and <span class="math inline">\(\cos(40°) = 0.77\)</span>. So changing the leaf angle from 20° to 40° costs about 18% of photosynthesis.</p>
-<p>Other factors that affect effective leaf area are: - the direction of the light (sun angle over the day) - shading by other leaves or neighbouring plants - leaf curling or folding - chloroplast density and position <img src="images/Answer_2a.png" id="p7" class="img-fluid" alt="Example plot 2a"></p>
-</blockquote>
-<blockquote class="blockquote">
-<ol start="2" type="a">
-<li>Hyponasty makes growth worse, at both temperatures. Both high temperature and the steeper leaf angle reduce net carbon gain. Without any cooling benefit, hyponasty only adds to the damage. <img src="images/Answer_2b.png" id="p7" class="img-fluid" alt="Example plot 2b"></li>
-</ol>
-</blockquote>
 <div id="exr-test" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10.3 (Biology - Hyponasty– Cooling Benefit)</strong></span> Leaf hyponasty is shown to lower leaf temperature by a few °C by improving heat dissipation and decreasing the area in which direct sunlight hits the leaves.</p>
 <ol type="a">
@@ -795,56 +742,6 @@ temperatures. Which plant performs best? Which plant worst? Why is this?</p></li
 </div>
 </div>
 </div>
-<blockquote class="blockquote">
-<p><strong>Answer</strong></p>
-<ol type="a">
-<li>See answer code <code>WC10_03_Environment_and_development_answers.py</code>. We compare two plants at the same air temperature:</li>
-</ol>
-<ul>
-<li>a non-hyponastic plant: leaf angle <span class="math inline">\(\alpha\)</span> = 20°, leaf temperature = air temperature</li>
-<li>a hyponastic plant: leaf angle <span class="math inline">\(\alpha\)</span> = 40°, leaf temperature = air temperature minus the cooling</li>
-</ul>
-<p>This cooling needed to make hyponasty ‘adaptive’ is lower in hotter air, because the hotter it is, the more each degree of cooling is worth (see curve in Question 1a). The required cooling is ~6°C at 32°C, ~3°C at 35°C and ~1.5°C at 40°C. <img src="images/Answer_3a.png" id="p7" class="img-fluid" alt="Example plot 3a"> b. See answer code <code>WC10_03_Environment_and_development_answers.py</code>. With 1-2°C of cooling, hyponasty is <strong>not</strong> adaptive at 35°C. Final leaf area is 31 (1°C cooling) or 37 (2°C cooling), against 44 for the plant that keeps its leaves at an angle of 20°. 2°C of cooling only becomes enough at extreme air temperatures (~38-39°C).</p>
-</blockquote>
-<blockquote class="blockquote">
-<ol start="3" type="a">
-<li>Compare what cooling gains with what the steeper angle costs, at 35°C:</li>
-</ol>
-<ul>
-<li><strong>Gain in photosynthesis is small.</strong> Photosynthesis is still 94% of its maximum at 35°C, so cooling gains at most ~5%.</li>
-<li><strong>Gain in respiration is larger.</strong> Respiration rises steeply. 2°C of cooling lowers it by ~17% (from 2.5× to 2.1× the 25°C rate).</li>
-<li><strong>Cost of the angle is large.</strong> Going from 20° to 40° reduces effective leaf area, and thus photosynthesis, by ~18% (cos 40° / cos 20° = 0.77 / 0.94).</li>
-</ul>
-<p>Net carbon gain per leaf area, <span class="math inline">\(P(T)\cos\alpha - R(T)\)</span>, shows the balance:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th><span class="math inline">\(\alpha\)</span> = 20°, <span class="math inline">\(T\)</span> = 35°C</th>
-<th><span class="math inline">\(\alpha\)</span> = 40°, <span class="math inline">\(T\)</span> = 35°C</th>
-<th><span class="math inline">\(\alpha\)</span> = 40°, <span class="math inline">\(T\)</span> = 33°C (2°C cooling)</th>
-<th><span class="math inline">\(\alpha\)</span> = 40°, <span class="math inline">\(T\)</span> = 32°C (3°C cooling)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>net gain</td>
-<td>0.39</td>
-<td>0.22</td>
-<td>0.33</td>
-<td>0.38</td>
-</tr>
-</tbody>
-</table>
-<p>The photosynthesis curve is flat near its optimum, so cooling the leaf gains little photosynthesis. The cosine curve is already steep at 20-40°, so lifting the leaf costs a lot of light. Only the reduced respiration makes up some of the loss, and only with ~3°C of cooling. Again, as also explained at a), it would be more adaptaive at (unrealisticly) higher air temperature</p>
-</blockquote>
 <div id="exr-test" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10.4 (Biology -Is hyponasty adaptive?)</strong></span> The cooling down of the leaves through hyponasty is thought to be an important adaptive trait. Interestingly, from the simulations we’ve done so far this adaptive advantage is not very clear. It might therefore very well be that we miss important processes in the current model. In this last question of the practical you will extend the model with additional processes also relevant in plants to see if this may help explain the <em>adaptiveness</em> of hyponasty. This is also an open question in current research, so there is no clear answer and you might actually come up with novel ideas! To help guide your thinking, we have come up with some additional plant processes you can implement and investigate to see how these impact adaptiveness of leaf hyponasty under high temperature. Pick one to work on and investigate if this would render hyponasty more clearly adaptive. If you have extra time, see if you can combine them. If you have other ideas to work on, this is also great! You can use the answer code <code>WC10_03_Environment_and_development_answers.py</code> (at the bottom of this page) as a starting point.</p>
 <ol type="a">
@@ -904,20 +801,6 @@ temperatures. Which plant performs best? Which plant worst? Why is this?</p></li
 </div>
 </div>
 </div>
-<blockquote class="blockquote">
-<p><strong>Answer</strong></p>
-<p><em>There is no single correct answer here. Below is one way to approach each hypothesis.</em></p>
-<p><strong>Hypothesis 1 – Day-night rhythm</strong></p>
-<p><strong>a1.</strong> At night carbon drops below zero. In the current model, growth depends on carbon but respiration does not. So the plant keeps “burning” carbon it does not have, which is not realistic. Fix: make respiration also depend on carbon concentration, for example with a saturating term <span class="math inline">\(C_c/(C_c+K_R)\)</span>. This matches experimental observations (<span class="citation" data-cites="seki2017adjustment">Seki et al. (<a href="#ref-seki2017adjustment" role="doc-biblioref">2017</a>)</span>).</p>
-<p><strong>a2.</strong> Warmer nights reduce final leaf area, because respiration is higher at night. They also shrink the gap between plants with and without hyponasty. The warmer the night, the more leaf cooling saves on respiration, while at night the angle costs no light. So warm nights increase the <strong>night-time benefit</strong> of hyponasty.</p>
-<p><strong>a3.</strong> Two settings for leaf angle matter: how low and high the angle goes, and when the minimum is reached. A lower daytime minimum (e.g.&nbsp;14° instead of 20°), reached early in the morning, lowers the average daytime angle. A lower maximum angle (e.g.&nbsp;35° instead of 40°) also helps. Both lower the <strong>daytime cost</strong> of hyponasty (less lost light), so break-even is reached more easily.</p>
-<p><strong>a4.</strong> Combining a low daytime angle with warm nights can make hyponasty adaptive. The result is not robust, though. The final-leaf-area curves of plants with and without hyponasty cross several times. Above ~32°C hyponasty is always better, but only by a little.</p>
-<p><strong>Hypothesis 2 – Stomata</strong></p>
-<p><em>Step 1</em> (<code>WC10_04_Environment_and_development_Stomata_1.py</code>). Stomatal aperture is a Gaussian function of temperature, with a maximum around 25°C. Leaf cooling by hyponasty is still subtracted by hand. - Now just under <strong>2°C</strong> of hyponastic cooling makes hyponasty pay off (it was &gt;3°C without stomata). - The reason: high temperature now closes the stomata, so it harms photosynthesis much more. Each degree of cooling is worth more. - Caveat: the hyponastic cooling is subtracted first, and the stomatal cooling is then computed from that already-cooled temperature. This is a somewhat artificial setup.</p>
-<p><em>Step 2</em> (<code>WC10_04_Environment_and_development_Stomata_2.py</code>). A single leaf-temperature function combines both effects: stomata (up to 10°C cooling at full aperture) and leaf angle (up to 2°C cooling at 40°). - Now hyponasty again costs more than it gains, although the difference is smaller than before. - Why did step 1 work and step 2 not? In step 1, the 2°C hyponastic cooling was applied <strong>before</strong> computing stomatal aperture. The stomata then “saw” 33°C (≈70% open) instead of 35°C (≈60% open), which gave extra cooling.</p>
-<p><em>Step 3</em> (<code>WC10_04_Environment_and_development_Stomata_3.py</code>). In reality stomata respond to <strong>leaf</strong> temperature, not air temperature. So leaf temperature becomes a feedback loop: it sets stomatal aperture, and aperture sets leaf temperature. - If stomatal cooling is too strong, the leaf gets far too cold (e.g.&nbsp;17.5°C at 25°C air). Then 35°C air even becomes better than 25°C. We therefore weakened it (factor 0.175 instead of 0.29). - With this setting, hyponasty is only slightly worse at 35°C and better at 37.5°C. - A slightly stronger angle effect on leaf temperature (factor 0.4 instead of 0.3) helps further. - Stomatal optima are usually measured against air temperature. If we shift the optimum from 24°C (air) to ~22°C (leaf), the break-even point drops to just below 35°C. Hyponastic plants then do slightly better at 35°C.</p>
-<p><strong>Why does this work?</strong> - Stomata always provide some cooling. So for a 20° leaf angle, growth peaks around 28.5°C and only drops steeply above ~35°C. - This steep drop is where heat is costly, and where cooling by hyponasty can outweigh the lost light. - A stronger angle effect (e.g.&nbsp;factor 0.8) makes hyponastic plants much better at 36-37°C. It hardly changes the temperature at which hyponasty starts to pay off. Lowering the stomatal temperature optimum does lower that temperature. - There is a positive feedback: a steeper angle gives more cooling, which opens the stomata further, which gives even more cooling.</p>
-</blockquote>
 </section>
 <section id="references" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="references"><span class="header-section-number">10.3</span> References</h2>
@@ -1432,9 +1315,6 @@ Oskam, Lisa, Basten L Snoek, Chrysoula K Pantazopoulou, et al. 2023. <span>“A 
 </div>
 <div id="ref-praat2024using" class="csl-entry" role="listitem">
 Praat, Myrthe, Zhang Jiang, Joe Earle, Sjef Smeekens, and Martijn van Zanten. 2024. <span>“Using a Thermal Gradient Table to Study Plant Temperature Signalling and Response Across a Temperature Spectrum.”</span> <em>Plant Methods</em> 20 (1): 114.
-</div>
-<div id="ref-seki2017adjustment" class="csl-entry" role="listitem">
-Seki, Motohide, Takayuki Ohara, Timothy J Hearn, et al. 2017. <span>“Adjustment of the Arabidopsis Circadian Oscillator by Sugar Signalling Dictates the Regulation of Starch Metabolism.”</span> <em>Scientific Reports</em> 7 (1): 8305.
 </div>
 </div>
 </section>

@@ -675,8 +675,9 @@ that `hox` and `fgf` each have a maximum value of 1.
 
 Hint: (1) Initialize the spatial distribution of Hox and FGF, (2) Model the diffusion 
 of FGF, (3)  model how the expression domain of Hox increases with growth, and (4) update 
-your simulation loop to account for these new processes. Search for "Question 7: TODO" to 
-know where in the code you need to implement changes.
+your simulation loop to account for these new processes. 
+<!--Search for "Question 7: TODO" to 
+know where in the code you need to implement changes.-->
 
 ::: {.callout-note collapse="true"}
 ### lines 116-117, Compare k4 and k7 regulation for Bmp and Wnt regulation 

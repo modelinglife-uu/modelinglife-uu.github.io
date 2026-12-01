@@ -701,8 +701,7 @@ know where in the code you need to implement changes.-->
 > The output may look sometimes like this:
 
 ![](images/spatial_parameter_turing2.png)
-  > 
-  > The Hox domain starts as a narrow vertical band and expands backward. The FGF 
+  > <br> The Hox domain starts as a narrow vertical band and expands backward. The FGF 
   > gradient develops from the rightward boundary. Since a certain amount of Hox 
   > and FGF is needed to result in $k4$ and $k7$ values permissive of Turing patterns, 
   > the stripes develop from right to left. Also, the different Hox and FGF values 

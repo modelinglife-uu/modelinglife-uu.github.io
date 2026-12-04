@@ -228,6 +228,10 @@ of roots with auxin?
 ## Biology & algorithmic thinking
 
 Now let's use the model to simulate the auxin treatments from the experiments in Figure 1. 
+We are going to assume that when plant scientist treat roots with auxin, this molecule
+is transported within the tissue very rapidly increasing values in all cells. Then, 
+the code simulates auxin treatments by increasing local auxin by the same amunt in all cells.
+
 To simulate an auxin treatment change the value of $auxininput$ in `Root-model-Auxin.py`. 
 Try values of 10, and 400 and 2000 (nM). This increases auxin levels in all cells by the 
 same amount. You can run one treatment at a time, or make a for loop and run the three 
@@ -265,6 +269,11 @@ visualize different genes by changing the genes in `tissue.visualize`.
 The model does not yet reproduce the experiments. Yet, we can use this model to test 
 hypotheses and aim to recover such behaviours (Figure 1). Let's implement the following two hypotheses:
 
+- 
+
+::: {.callout-note collapse="true"}
+## See here the model's modifications you have to implement
+
 ![Testing two hypothesis: <span style="color: magenta;">Auxin represses MGP expression.</span> <span style="color: #32CD32;">Extremely high auxin levels (easy to apply experimentally, but unrealistic physiologically) repress WOX5 expression.</span>](images/0-auxin-hypothesis.png){#vegmini1 width=60%}
 
 Modify the equations for MGP and WOX5 in the `root_ode` method of the `Cell` class. 
@@ -290,6 +299,8 @@ Do you now see the differences reported by experimentalists?
         dWOX5 = (700**2/(700**2+(auxininput+AUXIN)**2))*sigmoid(w_WOX5,h) - decayrate*WOX5  
 ````
 :::
+:::
+
 :::
 
 :::{.content-visible when-meta="params.show_answers"}
@@ -419,9 +430,8 @@ propose?
 ## Biology & conceptual thinking
 
 - Perform an *in silico* intervention to alter WOX5 dosage responsiveness to auxin. 
-For example, what would it take to enforce its continuous expression, or to block 
-completely its induction in the endodermis. Check the feasibility of your intervention 
-with the model. 
+For example, what would it take to block completely the induction of WOX5 in the endodermis. 
+Check the feasibility of your intervention with the model. 
 
 - How would you test these model predictions experimentally?
 :::

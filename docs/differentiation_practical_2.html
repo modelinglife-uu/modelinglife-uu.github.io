@@ -696,7 +696,8 @@ You will find:</p>
 <p>What are the algorithmic steps you would take if you want to simulate the treatment of roots with auxin?</p>
 </div>
 <div id="exr-tur" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8.2 (Biology &amp; algorithmic thinking)</strong></span> Now let’s use the model to simulate the auxin treatments from the experiments in Figure 1. To simulate an auxin treatment change the value of <span class="math inline">\(auxininput\)</span> in <code>Root-model-Auxin.py</code>. Try values of 10, and 400 and 2000 (nM). This increases auxin levels in all cells by the same amount. You can run one treatment at a time, or make a for loop and run the three in one go.</p>
+<p><span class="theorem-title"><strong>Exercise 8.2 (Biology &amp; algorithmic thinking)</strong></span> Now let’s use the model to simulate the auxin treatments from the experiments in Figure 1. We are going to assume that when plant scientist treat roots with auxin, this molecule is transported within the tissue very rapidly increasing values in all cells. Then, the code simulates auxin treatments by increasing local auxin by the same amunt in all cells.</p>
+<p>To simulate an auxin treatment change the value of <span class="math inline">\(auxininput\)</span> in <code>Root-model-Auxin.py</code>. Try values of 10, and 400 and 2000 (nM). This increases auxin levels in all cells by the same amount. You can run one treatment at a time, or make a for loop and run the three in one go.</p>
 <ul>
 <li><p>How does auxin treatment affect WOX5 gene expression in the root?</p></li>
 <li><p>Does the model output correspond to the transcriptional reporter of WOX5 shown in Figure 1?</p></li>
@@ -706,6 +707,21 @@ You will find:</p>
 </div>
 <div id="exr-tur" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8.3 (Biology &amp; algorithmic/mathematical thinking)</strong></span> The model does not yet reproduce the experiments. Yet, we can use this model to test hypotheses and aim to recover such behaviours (Figure 1). Let’s implement the following two hypotheses:</p>
+<ul>
+<li></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>See here the model’s modifications you have to implement
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="images/0-auxin-hypothesis.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Testing two hypothesis: Auxin represses MGP expression. Extremely high auxin levels (easy to apply experimentally, but unrealistic physiologically) repress WOX5 expression."><img src="images/0-auxin-hypothesis.png" class="img-fluid figure-img" style="width:60.0%" alt="Testing two hypothesis: Auxin represses MGP expression. Extremely high auxin levels (easy to apply experimentally, but unrealistic physiologically) repress WOX5 expression."></a></p>
@@ -739,6 +755,9 @@ You will find:</p>
 </div>
 </div>
 </div>
+</div>
+</div>
+</div>
 <div id="exr-tur" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8.4 (Biological interpretation)</strong></span> Regarding the auxin treatment = 400:</p>
 <ul>
@@ -763,7 +782,7 @@ You will find:</p>
 <div id="exr-tur" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8.7 (Biology &amp; conceptual thinking)</strong></span> &nbsp;</p>
 <ul>
-<li><p>Perform an <em>in silico</em> intervention to alter WOX5 dosage responsiveness to auxin. For example, what would it take to enforce its continuous expression, or to block completely its induction in the endodermis. Check the feasibility of your intervention with the model.</p></li>
+<li><p>Perform an <em>in silico</em> intervention to alter WOX5 dosage responsiveness to auxin. For example, what would it take to block completely the induction of WOX5 in the endodermis. Check the feasibility of your intervention with the model.</p></li>
 <li><p>How would you test these model predictions experimentally?</p></li>
 </ul>
 </div>

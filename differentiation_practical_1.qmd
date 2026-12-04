@@ -914,7 +914,7 @@ condition to test how they affect the attractor.
 
 `initial_condition=[0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,0,1,0] # QC` 
 
-`end_condition=[1,1,0,0,1,1,1,1,1,1,0,0,1,0,0,0,0,1] # Endodermis`
+`end_condition=[1,1,0,0,1,1,1,1,1,1,0,0,1,0,0,0,0,1] # Columella`
 
 Use the function below that already has a nice plotting to monitor if the initial and
 end attractors match:

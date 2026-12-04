@@ -267,9 +267,11 @@ visualize different genes by changing the genes in `tissue.visualize`.
 ## Biology & algorithmic/mathematical thinking
 
 The model does not yet reproduce the experiments. Yet, we can use this model to test 
-hypotheses and aim to recover such behaviours (Figure 1). Let's implement the following two hypotheses:
+hypotheses and aim to recover such behaviours (Figure 1). 
 
-- 
+In the model auxin activates WOX5 through ARF5 and represses it through ARF10; MGP represses ARF5 expression. 
+A study found that intermediate auxin levels repress MGP, while very high auxin levels repress WOX5. 
+How might these findings change your model? Sketch a revision, if needed, and explain your reasoning.
 
 ::: {.callout-note collapse="true"}
 ## See here the model's modifications you have to implement

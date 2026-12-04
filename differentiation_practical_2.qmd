@@ -274,7 +274,7 @@ A study found that intermediate auxin levels repress MGP, while very high auxin 
 How might these findings change your model? Sketch a revision, if needed, and explain your reasoning.
 
 ::: {.callout-note collapse="true"}
-## See here the model's modifications you have to implement
+## See here the modifications you have to implement in the model
 
 ![Testing two hypothesis: <span style="color: magenta;">Auxin represses MGP expression.</span> <span style="color: #32CD32;">Extremely high auxin levels (easy to apply experimentally, but unrealistic physiologically) repress WOX5 expression.</span>](images/0-auxin-hypothesis.png){#vegmini1 width=60%}
 

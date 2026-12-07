@@ -24,7 +24,8 @@ output. You need to add them in the #Functions part of the code, and remember to
 in the #Execution part.  
 
 ::: {.callout-note collapse="true"}
-## Function: Boolean network - Root
+
+## WC07_Gene_regulatory_networks_I.py
 ``` python
 # libraries
 import numpy as np
@@ -127,7 +128,7 @@ def main():
 
 if __name__ == "__main__":
     main()
-    ```
+```
 :::
 
 ## Regulatory interactions

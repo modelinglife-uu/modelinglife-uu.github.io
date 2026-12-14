@@ -83,7 +83,7 @@ levels (log), the cell types (attractor initialized), and gene expression
 ![Figure 3. Ingredients of the in silico root model. 1) gene regulatory network, 2) multi-cellular tissue layout with polar auxin transport in the root tip](images/0-new-RAM.png){#vegmini1 width=130%}
 
 ### Files 
-Download the python files from <https://github.com/moneralee/UU_Modeling-Life-course-2026/tree/main/WC08-Cell-differentiation_II>.  
+Download the python files from <https://github.com/moneralee/UU_Modeling-Life-course-2026/tree/main/WC09_Gene_regulation_II>.  
 You will find: 
 
 #### WC08Cell.py {.unnumbered}
@@ -230,7 +230,7 @@ of roots with auxin?
 Now let's use the model to simulate the auxin treatments from the experiments in Figure 1. 
 We are going to assume that when plant scientist treat roots with auxin, this molecule
 is transported within the tissue very rapidly increasing values in all cells. Then, 
-the code simulates auxin treatments by increasing local auxin by the same amunt in all cells.
+the code simulates auxin treatments by increasing local auxin by the same amount in all cells.
 
 To simulate an auxin treatment change the value of $auxininput$ in `Root-model-Auxin.py`. 
 Try values of 10, and 400 and 2000 (nM). This increases auxin levels in all cells by the 
